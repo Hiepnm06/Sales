@@ -1,0 +1,2388 @@
+{
+  "info": {
+    "_postman_id": "d6be8d2a-2b83-4a49-bf7e-3b1a31a6b0aa",
+    "name": "Sales Management (sales)",
+    "description": "Collection Postman cho các lệnh nghiệp vụ được dispatcher expose bởi `sales.sales_process_command`.\n\n**Cách gọi**: mọi lệnh gửi `POST {{base_url}}/backProcess` với body `{\"cmd\":\"<tên lệnh>\",\"data\":{...}}`. Lệnh master data dùng dạng `<bảng>_<hành động>`; lệnh nghiệp vụ dùng dạng `<nhóm>__<hành động>`. Backend chuyển lệnh vào stored procedure `sales.sales_process_command`; các thao tác nghiệp vụ chạy trong transaction do Java quản lý.\n\n**Kết quả**: HTTP trả `200`; kiểm tra `iRc` trong body: `1` là thành công, `-1` là lỗi. Envelope gồm `iRc`, `sRs`, `txId`, `data`; `data` là mảng các dòng kết quả. Khi lỗi, xem nội dung `sRs` và tra log server theo `txId`.\n\n**Quy ước**\n- Backend lấy người thao tác từ danh tính đã xác thực và truyền vào `p_actor_id`; không gửi `actor_id`, `user_id`, `created_by` hoặc `approved_by` trong `data` để giả lập người thao tác. Backend hiện nhận danh tính qua header `X-Actor-Id` hoặc `X-User-Id`; cần cấu hình xác thực phù hợp ở môi trường triển khai.\n- Id là số nguyên `BIGINT`; ngày dùng `yyyy-MM-dd`, thời điểm dùng ISO-8601 kèm múi giờ. Tiền tệ tính bằng VND; số lượng có thể có tối đa 3 chữ số thập phân.\n- Các bảng master data được expose đúng 4 lệnh `get_all`, `get_by_id`, `save`, `delete`; `get_all` hiện không hỗ trợ phân trang. `save` không có khóa chính thì tạo mới, có khóa chính thì cập nhật; chỉ cập nhật các trường được gửi. Cơ sở dữ liệu quản lý `created_at`.\n- `auth_users` không trả `password_hash`; khi tạo tài khoản chỉ gửi mật khẩu đã được băm an toàn ở backend, tuyệt đối không gửi mật khẩu thô.\n- CRUD chỉ có cho 10 bảng được liệt kê trong collection. Bảng liên kết, giá và giao dịch dùng các lệnh nghiệp vụ chuyên biệt hoặc không được expose.\n- Xóa có thể bị chặn khi bản ghi đang được tham chiếu; ưu tiên ngừng hoạt động bằng `is_active=false` nếu bảng có trường này.\n\n**Biến collection**: `base_url` (mặc định `http://localhost:8080`), `access_token` và các ID mẫu. Thay bằng môi trường test của bạn; không lưu secret thật trong collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "access_token",
+      "value": ""
+    },
+    {
+      "key": "auth_user_id",
+      "value": "1"
+    },
+    {
+      "key": "auth_role_id",
+      "value": "1"
+    },
+    {
+      "key": "customer_id",
+      "value": "1"
+    },
+    {
+      "key": "address_id",
+      "value": "1"
+    },
+    {
+      "key": "location_id",
+      "value": "1"
+    },
+    {
+      "key": "category_id",
+      "value": "1"
+    },
+    {
+      "key": "tax_category_id",
+      "value": "1"
+    },
+    {
+      "key": "tax_rate_id",
+      "value": "1"
+    },
+    {
+      "key": "product_id",
+      "value": "1"
+    },
+    {
+      "key": "promotion_id",
+      "value": "1"
+    },
+    {
+      "key": "product_price_id",
+      "value": "1"
+    },
+    {
+      "key": "order_id",
+      "value": "1"
+    },
+    {
+      "key": "order_item_id",
+      "value": "1"
+    },
+    {
+      "key": "payment_id",
+      "value": "1"
+    },
+    {
+      "key": "fulfillment_id",
+      "value": "1"
+    },
+    {
+      "key": "fulfillment_item_id",
+      "value": "1"
+    },
+    {
+      "key": "invoice_id",
+      "value": "1"
+    },
+    {
+      "key": "return_id",
+      "value": "1"
+    },
+    {
+      "key": "return_item_id",
+      "value": "1"
+    },
+    {
+      "key": "refund_id",
+      "value": "1"
+    },
+    {
+      "key": "stock_transfer_id",
+      "value": "1"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "01. Định giá sản phẩm",
+      "item": [
+        {
+          "name": "01.1 Đề xuất giá",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmd\": \"product_price__propose\",\n  \"data\": {\n    \"product_id\": \"{{product_id}}\",\n    \"unit_price_vnd\": 10000,\n    \"valid_from\": \"2026-11-18T00:00:00+07:00\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/backProcess",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "backProcess"
+              ]
+            },
+            "description": "Tạo đề xuất giá cho sản phẩm đang hoạt động. Chỉ ADMIN, MANAGER hoặc SALES; người đề xuất lấy từ danh tính xác thực phía backend.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `product_id` | BIGINT | Có | Id sản phẩm |\n| `unit_price_vnd` | BIGINT | Có | Đơn giá theo VND |\n| `valid_from` | TIMESTAMPTZ | Không | Thời điểm bắt đầu hiệu lực, ISO-8601 kèm múi giờ |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `product_price_id` | BIGINT | Id bản ghi giá |"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.iRc === 1 && body.data && body.data[0] && body.data[0].product_price_id != null) pm.collectionVariables.set('product_price_id', String(body.data[0].product_price_id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "01.2 Duyệt giá",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmd\": \"product_price__approve\",\n  \"data\": {\n    \"product_price_id\": \"{{product_price_id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/backProcess",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "backProcess"
+              ]
+            },
+            "description": "Duyệt đề xuất giá đang chờ. Chỉ ADMIN hoặc MANAGER; giá cũ đang hiệu lực kết thúc khi giá mới bắt đầu.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `product_price_id` | BIGINT | Có | Id bản ghi giá |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `product_price_id` | BIGINT | Id bản ghi giá |\n| `success` | BOOLEAN | Kết quả thao tác |"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.iRc === 1 && body.data && body.data[0] && body.data[0].product_price_id != null) pm.collectionVariables.set('product_price_id', String(body.data[0].product_price_id));"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "description": "Đề xuất và duyệt giá sản phẩm."
+    },
+    {
+      "name": "02. Đơn hàng",
+      "item": [
+        {
+          "name": "02.1 Mở đơn hàng",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmd\": \"sales_order__open\",\n  \"data\": {\n    \"channel\": \"STORE\",\n    \"customer_id\": \"{{customer_id}}\",\n    \"items\": [\n      {\n        \"product_id\": \"{{product_id}}\",\n        \"quantity\": 2\n      }\n    ],\n    \"shipping_address\": null,\n    \"customer_note\": \"Đơn thử nghiệm\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/backProcess",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "backProcess"
+              ]
+            },
+            "description": "Mở đơn hàng nháp; giá, thuế, khuyến mãi và tổng tiền do máy chủ tính. channel là STORE hoặc ONLINE. Mỗi phần tử items gồm product_id và quantity dương. Không gửi giá, tổng tiền hoặc thông tin phân bổ kho. Đơn ONLINE cần khách hàng gắn với tài khoản đã xác thực.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `channel` | TEXT | Có | Kênh bán: STORE hoặc ONLINE |\n| `customer_id` | BIGINT | Không | Id khách hàng |\n| `items` | array<object> | Có | Danh sách mặt hàng; mỗi phần tử gồm mã mặt hàng và số lượng |\n| `shipping_address` | object / null | Không | Địa chỉ giao hàng |\n| `customer_note` | TEXT / null | Không | Ghi chú của khách hàng |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `order_id` | BIGINT | Id đơn hàng |\n| `order_number` | TEXT | Mã đơn hàng |\n| `estimated_total_vnd` | BIGINT | Tổng tiền ước tính gồm thuế |"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.iRc === 1 && body.data && body.data[0] && body.data[0].order_id != null) pm.collectionVariables.set('order_id', String(body.data[0].order_id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02.2 Xác nhận đơn",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmd\": \"sales_order__confirm\",\n  \"data\": {\n    \"order_id\": \"{{order_id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/backProcess",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "backProcess"
+              ]
+            },
+            "description": "Xác nhận đơn nháp và tự động giữ hàng theo allocation_priority rồi location_id. Không gửi thông tin phân bổ kho; giao dịch thất bại nếu không thể giữ đủ số lượng.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `order_id` | BIGINT | Có | Id đơn hàng |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `confirmed_order_id` | BIGINT | Id đơn hàng đã xác nhận |\n| `order_status` | TEXT | Trạng thái đơn hàng |\n| `expires_at` | TIMESTAMPTZ / null | Thời điểm hết hạn giữ đơn |"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.iRc === 1 && body.data && body.data[0] && body.data[0].confirmed_order_id != null) pm.collectionVariables.set('order_id', String(body.data[0].confirmed_order_id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02.3 Hủy đơn",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmd\": \"sales_order__cancel\",\n  \"data\": {\n    \"order_id\": \"{{order_id}}\",\n    \"reason\": \"Khách đổi ý\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/backProcess",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "backProcess"
+              ]
+            },
+            "description": "Hủy đơn DRAFT hoặc CONFIRMED chưa xuất hàng; lượng đã giữ được giải phóng và khoản thanh toán thừa có thể cần hoàn. Chỉ ADMIN, MANAGER hoặc SALES.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `order_id` | BIGINT | Có | Id đơn hàng |\n| `reason` | TEXT | Có | Lý do thao tác |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `order_id` | BIGINT | Id đơn hàng |\n| `order_status` | TEXT | Trạng thái đơn hàng |\n| `success` | BOOLEAN | Kết quả thao tác |"
+          },
+          "response": []
+        }
+      ],
+      "description": "Mở, xác nhận và hủy đơn hàng."
+    },
+    {
+      "name": "03. Thanh toán",
+      "item": [
+        {
+          "name": "03.1 Ghi nhận thanh toán",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmd\": \"payment__record\",\n  \"data\": {\n    \"order_id\": \"{{order_id}}\",\n    \"method\": \"CASH\",\n    \"amount_vnd\": 20900,\n    \"idempotency_key\": \"sample-payment-001\",\n    \"external_reference\": \"SEED-CASH-001\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/backProcess",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "backProcess"
+              ]
+            },
+            "description": "Ghi nhận khoản thanh toán CASH hoặc BANK_TRANSFER cho đơn đã xác nhận. amount_vnd phải dương; idempotency_key bắt buộc và phải giữ nguyên khi thử lại cùng giao dịch.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `order_id` | BIGINT | Có | Id đơn hàng |\n| `method` | TEXT | Có | Phương thức: CASH hoặc BANK_TRANSFER |\n| `amount_vnd` | BIGINT | Có | Số tiền theo VND |\n| `idempotency_key` | TEXT | Có | Khóa chống ghi nhận trùng; dùng lại giá trị này khi thử lại |\n| `external_reference` | TEXT / null | Không | Mã tham chiếu bên ngoài |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `payment_id` | BIGINT | Id giao dịch thanh toán |\n| `payment_status` | TEXT | Trạng thái thanh toán |"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.iRc === 1 && body.data && body.data[0] && body.data[0].payment_id != null) pm.collectionVariables.set('payment_id', String(body.data[0].payment_id));"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "description": "Ghi nhận khoản thanh toán cho đơn hàng."
+    },
+    {
+      "name": "04. Giao hàng",
+      "item": [
+        {
+          "name": "04.1 Xuất / giao hàng",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmd\": \"fulfillment__dispatch\",\n  \"data\": {\n    \"order_id\": \"{{order_id}}\",\n    \"location_id\": \"{{location_id}}\",\n    \"fulfillment_type\": \"DELIVERY\",\n    \"items\": [\n      {\n        \"order_item_id\": \"{{order_item_id}}\",\n        \"quantity\": 1\n      }\n    ],\n    \"tracking_number\": \"TRACK-001\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/backProcess",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "backProcess"
+              ]
+            },
+            "description": "Tạo một đợt giao từ địa điểm đã giữ hàng. fulfillment_type là DELIVERY hoặc STORE_HANDOVER; mỗi phần tử items gồm order_item_id và quantity dương. Đơn ONLINE phải thanh toán đủ trước khi xuất.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `order_id` | BIGINT | Có | Id đơn hàng |\n| `location_id` | BIGINT | Có | Id địa điểm/kho |\n| `fulfillment_type` | TEXT | Có | Hình thức giao: DELIVERY hoặc STORE_HANDOVER |\n| `items` | array<object> | Có | Danh sách mặt hàng; mỗi phần tử gồm mã mặt hàng và số lượng |\n| `tracking_number` | TEXT / null | Không | Mã vận đơn |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `fulfillment_id` | BIGINT | Id đợt giao hàng |"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.iRc === 1 && body.data && body.data[0] && body.data[0].fulfillment_id != null) pm.collectionVariables.set('fulfillment_id', String(body.data[0].fulfillment_id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04.2 Xác nhận đã giao",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmd\": \"fulfillment__mark_delivered\",\n  \"data\": {\n    \"fulfillment_id\": \"{{fulfillment_id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/backProcess",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "backProcess"
+              ]
+            },
+            "description": "Đánh dấu đợt giao DISPATCHED là DELIVERED. Đợt STORE_HANDOVER được đánh dấu giao ngay khi xuất.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `fulfillment_id` | BIGINT | Có | Id đợt giao hàng |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `fulfillment_id` | BIGINT | Id đợt giao hàng |\n| `fulfillment_status` | TEXT | Trạng thái đợt giao hàng |\n| `success` | BOOLEAN | Kết quả thao tác |"
+          },
+          "response": []
+        }
+      ],
+      "description": "Xuất hàng và cập nhật trạng thái giao hàng."
+    },
+    {
+      "name": "05. Hóa đơn",
+      "item": [
+        {
+          "name": "05.1 Phát hành hóa đơn",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmd\": \"invoice__issue\",\n  \"data\": {\n    \"fulfillment_id\": \"{{fulfillment_id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/backProcess",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "backProcess"
+              ]
+            },
+            "description": "Phát hành hóa đơn cho đợt giao đã DELIVERED và chưa có hóa đơn. Hệ thống tạo các dòng hóa đơn và tổng hợp VAT theo nhóm thuế.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `fulfillment_id` | BIGINT | Có | Id đợt giao hàng |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `invoice_id` | BIGINT | Id hóa đơn |"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.iRc === 1 && body.data && body.data[0] && body.data[0].invoice_id != null) pm.collectionVariables.set('invoice_id', String(body.data[0].invoice_id));"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "description": "Phát hành hóa đơn cho đợt giao đã hoàn tất."
+    },
+    {
+      "name": "06. Trả hàng",
+      "item": [
+        {
+          "name": "06.1 Tạo yêu cầu trả hàng",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmd\": \"sales_return__request\",\n  \"data\": {\n    \"order_id\": \"{{order_id}}\",\n    \"items\": [\n      {\n        \"fulfillment_item_id\": \"{{fulfillment_item_id}}\",\n        \"quantity\": 1\n      }\n    ],\n    \"reason\": \"Sản phẩm không đạt\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/backProcess",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "backProcess"
+              ]
+            },
+            "description": "Tạo yêu cầu trả hàng cho mặt hàng thuộc đợt giao đã giao và có hóa đơn; thời hạn yêu cầu là 30 ngày. Mỗi phần tử items gồm fulfillment_item_id và quantity dương.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `order_id` | BIGINT | Có | Id đơn hàng |\n| `items` | array<object> | Có | Danh sách mặt hàng; mỗi phần tử gồm mã mặt hàng và số lượng |\n| `reason` | TEXT | Có | Lý do thao tác |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `return_id` | BIGINT | Id yêu cầu trả hàng |"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.iRc === 1 && body.data && body.data[0] && body.data[0].return_id != null) pm.collectionVariables.set('return_id', String(body.data[0].return_id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06.2 Duyệt / từ chối yêu cầu",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmd\": \"sales_return__approve\",\n  \"data\": {\n    \"return_id\": \"{{return_id}}\",\n    \"approved\": true\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/backProcess",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "backProcess"
+              ]
+            },
+            "description": "Chỉ ADMIN hoặc MANAGER. approved=true chấp thuận, false từ chối; chỉ xử lý yêu cầu đang REQUESTED.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `return_id` | BIGINT | Có | Id yêu cầu trả hàng |\n| `approved` | BOOLEAN | Có | Có duyệt yêu cầu hay không |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `return_id` | BIGINT | Id yêu cầu trả hàng |\n| `return_status` | TEXT | Trạng thái yêu cầu trả hàng |\n| `success` | BOOLEAN | Kết quả thao tác |"
+          },
+          "response": []
+        },
+        {
+          "name": "06.3 Ghi kết quả kiểm tra",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmd\": \"sales_return__inspect\",\n  \"data\": {\n    \"return_id\": \"{{return_id}}\",\n    \"inspection\": [\n      {\n        \"return_item_id\": \"{{return_item_id}}\",\n        \"restock_quantity\": 1,\n        \"result\": \"RESTOCKABLE\"\n      }\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/backProcess",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "backProcess"
+              ]
+            },
+            "description": "Chỉ ADMIN, MANAGER hoặc WAREHOUSE; yêu cầu phải APPROVED. inspection phải có kết quả cho mọi dòng trả. result là RESTOCKABLE hoặc NOT_RESTOCKABLE; hàng NOT_RESTOCKABLE phải có restock_quantity bằng 0.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `return_id` | BIGINT | Có | Id yêu cầu trả hàng |\n| `inspection` | array<object> | Có | Kết quả kiểm tra gồm return_item_id, restock_quantity và result |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `return_id` | BIGINT | Id yêu cầu trả hàng |\n| `return_status` | TEXT | Trạng thái yêu cầu trả hàng |\n| `success` | BOOLEAN | Kết quả thao tác |"
+          },
+          "response": []
+        },
+        {
+          "name": "06.4 Hoàn tất trả hàng",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmd\": \"sales_return__complete\",\n  \"data\": {\n    \"return_id\": \"{{return_id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/backProcess",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "backProcess"
+              ]
+            },
+            "description": "Hoàn tất yêu cầu đã kiểm tra, nhập lại kho số lượng đủ điều kiện và tự tạo khoản hoàn tiền nếu cần.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `return_id` | BIGINT | Có | Id yêu cầu trả hàng |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `refund_id` | BIGINT / null | Id khoản hoàn tiền; null nếu không phát sinh |"
+          },
+          "response": []
+        }
+      ],
+      "description": "Tạo, duyệt, kiểm tra và hoàn tất yêu cầu trả hàng."
+    },
+    {
+      "name": "07. Hoàn tiền",
+      "item": [
+        {
+          "name": "07.1 Tạo refund tiền thanh toán thừa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmd\": \"refund__request_overpayment\",\n  \"data\": {\n    \"order_id\": \"{{order_id}}\",\n    \"amount_vnd\": 1000,\n    \"idempotency_key\": \"sample-overpayment-refund-001\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/backProcess",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "backProcess"
+              ]
+            },
+            "description": "Chỉ ADMIN hoặc MANAGER. Chỉ tạo hoàn trong phạm vi tiền thanh toán thừa; amount_vnd phải dương. Dùng idempotency_key ổn định khi thử lại.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `order_id` | BIGINT | Có | Id đơn hàng |\n| `amount_vnd` | BIGINT | Có | Số tiền theo VND |\n| `idempotency_key` | TEXT | Có | Khóa chống ghi nhận trùng; dùng lại giá trị này khi thử lại |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `refund_id` | BIGINT / null | Id khoản hoàn tiền; null nếu không phát sinh |"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.iRc === 1 && body.data && body.data[0] && body.data[0].refund_id != null) pm.collectionVariables.set('refund_id', String(body.data[0].refund_id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07.2 Chọn phương thức hoàn tiền",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmd\": \"refund__process_method\",\n  \"data\": {\n    \"refund_id\": \"{{refund_id}}\",\n    \"method\": \"CASH\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/backProcess",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "backProcess"
+              ]
+            },
+            "description": "Chỉ ADMIN hoặc MANAGER. Chọn CASH hoặc BANK_TRANSFER cho khoản hoàn PENDING_METHOD; trạng thái chuyển sang PENDING_PROCESSING.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `refund_id` | BIGINT / null | Có | Id khoản hoàn tiền; null nếu không phát sinh |\n| `method` | TEXT | Có | Phương thức: CASH hoặc BANK_TRANSFER |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `refund_id` | BIGINT / null | Id khoản hoàn tiền; null nếu không phát sinh |\n| `refund_status` | TEXT | Trạng thái hoàn tiền |\n| `success` | BOOLEAN | Kết quả thao tác |"
+          },
+          "response": []
+        },
+        {
+          "name": "07.3 Xác nhận đã hoàn tiền",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmd\": \"refund__complete\",\n  \"data\": {\n    \"refund_id\": \"{{refund_id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/backProcess",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "backProcess"
+              ]
+            },
+            "description": "Chỉ ADMIN hoặc MANAGER. Hoàn tất khoản hoàn PENDING_PROCESSING đã có phương thức; trạng thái chuyển sang PROCESSED.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `refund_id` | BIGINT / null | Có | Id khoản hoàn tiền; null nếu không phát sinh |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `refund_id` | BIGINT / null | Id khoản hoàn tiền; null nếu không phát sinh |\n| `refund_status` | TEXT | Trạng thái hoàn tiền |\n| `success` | BOOLEAN | Kết quả thao tác |"
+          },
+          "response": []
+        }
+      ],
+      "description": "Tạo và xử lý các khoản hoàn tiền."
+    },
+    {
+      "name": "08. Tồn kho",
+      "item": [
+        {
+          "name": "08.1 Điều chỉnh tồn kho",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmd\": \"inventory__adjust\",\n  \"data\": {\n    \"product_id\": \"{{product_id}}\",\n    \"location_id\": \"{{location_id}}\",\n    \"quantity_delta\": 5,\n    \"reason\": \"Kiểm kê đầu kỳ\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/backProcess",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "backProcess"
+              ]
+            },
+            "description": "Chỉ ADMIN, MANAGER hoặc WAREHOUSE. quantity_delta phải khác 0; không được làm tồn kho thấp hơn số lượng đang giữ. Hệ thống ghi biến động tồn kho.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `product_id` | BIGINT | Có | Id sản phẩm |\n| `location_id` | BIGINT | Có | Id địa điểm/kho |\n| `quantity_delta` | NUMERIC | Có | Lượng thay đổi tồn kho |\n| `reason` | TEXT | Có | Lý do thao tác |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `product_id` | BIGINT | Id sản phẩm |\n| `location_id` | BIGINT | Id địa điểm/kho |\n| `success` | BOOLEAN | Kết quả thao tác |"
+          },
+          "response": []
+        }
+      ],
+      "description": "Điều chỉnh số lượng tồn kho."
+    },
+    {
+      "name": "09. Điều chuyển kho",
+      "item": [
+        {
+          "name": "09.1 Xuất điều chuyển",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmd\": \"stock_transfer__dispatch\",\n  \"data\": {\n    \"stock_transfer_id\": \"{{stock_transfer_id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/backProcess",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "backProcess"
+              ]
+            },
+            "description": "Chỉ ADMIN, MANAGER hoặc WAREHOUSE. Phiếu phải ở trạng thái DRAFT và kho nguồn đủ tồn khả dụng; hệ thống ghi xuất điều chuyển.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `stock_transfer_id` | BIGINT | Có | Id phiếu điều chuyển |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `stock_transfer_id` | BIGINT | Id phiếu điều chuyển |\n| `transfer_status` | TEXT | Trạng thái phiếu điều chuyển |\n| `success` | BOOLEAN | Kết quả thao tác |"
+          },
+          "response": []
+        },
+        {
+          "name": "09.2 Nhận điều chuyển",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmd\": \"stock_transfer__receive\",\n  \"data\": {\n    \"stock_transfer_id\": \"{{stock_transfer_id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/backProcess",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "backProcess"
+              ]
+            },
+            "description": "Chỉ ADMIN, MANAGER hoặc WAREHOUSE. Chỉ nhận phiếu DISPATCHED; hệ thống cộng tồn tại kho đích.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `stock_transfer_id` | BIGINT | Có | Id phiếu điều chuyển |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `stock_transfer_id` | BIGINT | Id phiếu điều chuyển |\n| `transfer_status` | TEXT | Trạng thái phiếu điều chuyển |\n| `success` | BOOLEAN | Kết quả thao tác |"
+          },
+          "response": []
+        }
+      ],
+      "description": "Xuất và nhận phiếu điều chuyển giữa các kho."
+    },
+    {
+      "name": "10. Báo cáo",
+      "item": [
+        {
+          "name": "10.1 Báo cáo doanh số tuần",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmd\": \"sales_report__weekly\",\n  \"data\": {\n    \"week_start\": \"2026-11-16\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/backProcess",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "backProcess"
+              ]
+            },
+            "description": "Chỉ ADMIN, MANAGER hoặc SALES. week_start phải là thứ Hai; tuần kết thúc vào Chủ nhật. Báo cáo gồm số đợt giao, doanh số trước/sau VAT và số đợt giao chưa có hóa đơn.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `week_start` | DATE | Có | Ngày thứ Hai đầu tuần theo yyyy-MM-dd |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `week_start` | DATE | Ngày thứ Hai đầu tuần theo yyyy-MM-dd |\n| `week_end` | DATE | Ngày Chủ nhật cuối tuần theo yyyy-MM-dd |\n| `delivered_fulfillments` | BIGINT | Số đợt giao đã giao trong tuần |\n| `orders_with_deliveries` | BIGINT | Số đơn có giao hàng trong tuần |\n| `net_sales_vnd` | BIGINT | Doanh số trước VAT |\n| `vat_amount_vnd` | BIGINT | Tổng VAT |\n| `gross_sales_vnd` | BIGINT | Doanh số gồm VAT |\n| `unbilled_deliveries` | BIGINT | Số đợt giao chưa có hóa đơn |"
+          },
+          "response": []
+        }
+      ],
+      "description": "Báo cáo doanh số theo tuần."
+    },
+    {
+      "name": "11. Dữ liệu danh mục (CRUD)",
+      "description": "Các lệnh CRUD master data được dispatcher hỗ trợ; không áp dụng cho mọi bảng trong cơ sở dữ liệu.",
+      "item": [
+        {
+          "name": "11.01 Người dùng (auth_users)",
+          "description": "Bảng `sales.auth_users`; khóa chính `user_id`. Chỉ ADMIN.",
+          "item": [
+            {
+              "name": "01.1 Danh sách auth_users (auth_users_get_all)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"auth_users_get_all\",\n  \"data\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Lấy toàn bộ bản ghi `sales.auth_users`. Lệnh hiện không hỗ trợ `page`/ `page_size`. Chỉ ADMIN.\n\n**Request `data`**: `{}` (không cần tham số).\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `user_id` | BIGINT | Id người dùng |\n| `email` | TEXT | Địa chỉ email |\n| `display_name` | TEXT | Tên hiển thị |\n| `is_active` | BOOLEAN | Có đang hoạt động hay không |\n| `created_at` | TIMESTAMPTZ | Thời điểm tạo do cơ sở dữ liệu ghi nhận |"
+              },
+              "response": []
+            },
+            {
+              "name": "01.2 Chi tiết auth_users (auth_users_get_by_id)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"auth_users_get_by_id\",\n  \"data\": {\n    \"user_id\": \"{{auth_user_id}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Lấy một bản ghi `sales.auth_users` theo khóa chính `user_id`. Không tìm thấy bản ghi sẽ trả lỗi. Chỉ ADMIN.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `user_id` | BIGINT | Có | Id người dùng |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `user_id` | BIGINT | Id người dùng |\n| `email` | TEXT | Địa chỉ email |\n| `display_name` | TEXT | Tên hiển thị |\n| `is_active` | BOOLEAN | Có đang hoạt động hay không |\n| `created_at` | TIMESTAMPTZ | Thời điểm tạo do cơ sở dữ liệu ghi nhận |"
+              },
+              "response": []
+            },
+            {
+              "name": "01.3 Thêm / sửa auth_users (auth_users_save)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"auth_users_save\",\n  \"data\": {\n    \"email\": \"user@example.test\",\n    \"password_hash\": \"REPLACE_WITH_PRE_HASHED_PASSWORD\",\n    \"display_name\": \"Sample User\",\n    \"is_active\": true\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Tạo mới nếu không gửi `user_id`; cập nhật nếu gửi khóa chính hiện có. Chỉ các cột có trong `data` được ghi; cột không gửi được giữ nguyên khi cập nhật. Không gửi `created_at` (cơ sở dữ liệu quản lý); trường không tồn tại bị từ chối. Chỉ ADMIN. Trường `password_hash` phải là mật khẩu đã băm; tuyệt đối không gửi mật khẩu thô. Kết quả không bao gồm `password_hash`.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `user_id` | BIGINT | Không | Id người dùng |\n| `email` | TEXT | Có | Địa chỉ email |\n| `password_hash` | TEXT (đã băm) | Có | Mật khẩu đã băm; tuyệt đối không gửi mật khẩu thô |\n| `display_name` | TEXT | Có | Tên hiển thị |\n| `is_active` | BOOLEAN | Không | Có đang hoạt động hay không |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `user_id` | BIGINT | Id người dùng |\n| `email` | TEXT | Địa chỉ email |\n| `display_name` | TEXT | Tên hiển thị |\n| `is_active` | BOOLEAN | Có đang hoạt động hay không |\n| `created_at` | TIMESTAMPTZ | Thời điểm tạo do cơ sở dữ liệu ghi nhận |"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const body = pm.response.json();",
+                      "if (body.iRc === 1 && body.data && body.data[0] && body.data[0].user_id != null) pm.collectionVariables.set('auth_user_id', String(body.data[0].user_id));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "01.4 Xóa auth_users (auth_users_delete)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"auth_users_delete\",\n  \"data\": {\n    \"user_id\": \"{{auth_user_id}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Xóa một bản ghi bằng duy nhất khóa chính `user_id`. Thao tác có thể bị từ chối khi bản ghi đang được tham chiếu bởi dữ liệu khác. Chỉ ADMIN. Với dữ liệu đã phát sinh nghiệp vụ, nên ưu tiên đặt `is_active=false` thay vì xóa.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `user_id` | BIGINT | Có | Id người dùng |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `success` | BOOLEAN | Kết quả xóa bản ghi |"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "11.02 Vai trò (auth_roles)",
+          "description": "Bảng `sales.auth_roles`; khóa chính `role_id`. Chỉ ADMIN.",
+          "item": [
+            {
+              "name": "02.1 Danh sách auth_roles (auth_roles_get_all)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"auth_roles_get_all\",\n  \"data\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Lấy toàn bộ bản ghi `sales.auth_roles`. Lệnh hiện không hỗ trợ `page`/ `page_size`. Chỉ ADMIN.\n\n**Request `data`**: `{}` (không cần tham số).\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `role_id` | BIGINT | Id vai trò |\n| `role_code` | TEXT | Mã vai trò |\n| `role_name` | TEXT | Tên vai trò |"
+              },
+              "response": []
+            },
+            {
+              "name": "02.2 Chi tiết auth_roles (auth_roles_get_by_id)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"auth_roles_get_by_id\",\n  \"data\": {\n    \"role_id\": \"{{auth_role_id}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Lấy một bản ghi `sales.auth_roles` theo khóa chính `role_id`. Không tìm thấy bản ghi sẽ trả lỗi. Chỉ ADMIN.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `role_id` | BIGINT | Có | Id vai trò |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `role_id` | BIGINT | Id vai trò |\n| `role_code` | TEXT | Mã vai trò |\n| `role_name` | TEXT | Tên vai trò |"
+              },
+              "response": []
+            },
+            {
+              "name": "02.3 Thêm / sửa auth_roles (auth_roles_save)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"auth_roles_save\",\n  \"data\": {\n    \"role_code\": \"SALES_TEST\",\n    \"role_name\": \"Sales Test\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Tạo mới nếu không gửi `role_id`; cập nhật nếu gửi khóa chính hiện có. Chỉ các cột có trong `data` được ghi; cột không gửi được giữ nguyên khi cập nhật. Không gửi `created_at` (cơ sở dữ liệu quản lý); trường không tồn tại bị từ chối. Chỉ ADMIN.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `role_id` | BIGINT | Không | Id vai trò |\n| `role_code` | TEXT | Có | Mã vai trò |\n| `role_name` | TEXT | Có | Tên vai trò |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `role_id` | BIGINT | Id vai trò |\n| `role_code` | TEXT | Mã vai trò |\n| `role_name` | TEXT | Tên vai trò |"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const body = pm.response.json();",
+                      "if (body.iRc === 1 && body.data && body.data[0] && body.data[0].role_id != null) pm.collectionVariables.set('auth_role_id', String(body.data[0].role_id));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "02.4 Xóa auth_roles (auth_roles_delete)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"auth_roles_delete\",\n  \"data\": {\n    \"role_id\": \"{{auth_role_id}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Xóa một bản ghi bằng duy nhất khóa chính `role_id`. Thao tác có thể bị từ chối khi bản ghi đang được tham chiếu bởi dữ liệu khác. Chỉ ADMIN.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `role_id` | BIGINT | Có | Id vai trò |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `success` | BOOLEAN | Kết quả xóa bản ghi |"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "11.03 Khách hàng (customers)",
+          "description": "Bảng `sales.customers`; khóa chính `customer_id`. Chỉ ADMIN hoặc MANAGER.",
+          "item": [
+            {
+              "name": "03.1 Danh sách customers (customers_get_all)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"customers_get_all\",\n  \"data\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Lấy toàn bộ bản ghi `sales.customers`. Lệnh hiện không hỗ trợ `page`/ `page_size`. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**: `{}` (không cần tham số).\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `customer_id` | BIGINT | Id khách hàng |\n| `user_id` | BIGINT / null | Id người dùng |\n| `full_name` | TEXT | Họ tên khách hàng |\n| `email` | TEXT / null | Địa chỉ email |\n| `phone` | TEXT / null | Số điện thoại |\n| `is_active` | BOOLEAN | Có đang hoạt động hay không |\n| `created_at` | TIMESTAMPTZ | Thời điểm tạo do cơ sở dữ liệu ghi nhận |"
+              },
+              "response": []
+            },
+            {
+              "name": "03.2 Chi tiết customers (customers_get_by_id)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"customers_get_by_id\",\n  \"data\": {\n    \"customer_id\": \"{{customer_id}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Lấy một bản ghi `sales.customers` theo khóa chính `customer_id`. Không tìm thấy bản ghi sẽ trả lỗi. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `customer_id` | BIGINT | Có | Id khách hàng |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `customer_id` | BIGINT | Id khách hàng |\n| `user_id` | BIGINT / null | Id người dùng |\n| `full_name` | TEXT | Họ tên khách hàng |\n| `email` | TEXT / null | Địa chỉ email |\n| `phone` | TEXT / null | Số điện thoại |\n| `is_active` | BOOLEAN | Có đang hoạt động hay không |\n| `created_at` | TIMESTAMPTZ | Thời điểm tạo do cơ sở dữ liệu ghi nhận |"
+              },
+              "response": []
+            },
+            {
+              "name": "03.3 Thêm / sửa customers (customers_save)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"customers_save\",\n  \"data\": {\n    \"user_id\": null,\n    \"full_name\": \"Nguyen Van A\",\n    \"email\": \"customer@example.test\",\n    \"phone\": \"0900000000\",\n    \"is_active\": true\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Tạo mới nếu không gửi `customer_id`; cập nhật nếu gửi khóa chính hiện có. Chỉ các cột có trong `data` được ghi; cột không gửi được giữ nguyên khi cập nhật. Không gửi `created_at` (cơ sở dữ liệu quản lý); trường không tồn tại bị từ chối. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `customer_id` | BIGINT | Không | Id khách hàng |\n| `user_id` | BIGINT / null | Không | Id người dùng |\n| `full_name` | TEXT | Có | Họ tên khách hàng |\n| `email` | TEXT / null | Không | Địa chỉ email |\n| `phone` | TEXT / null | Không | Số điện thoại |\n| `is_active` | BOOLEAN | Không | Có đang hoạt động hay không |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `customer_id` | BIGINT | Id khách hàng |\n| `user_id` | BIGINT / null | Id người dùng |\n| `full_name` | TEXT | Họ tên khách hàng |\n| `email` | TEXT / null | Địa chỉ email |\n| `phone` | TEXT / null | Số điện thoại |\n| `is_active` | BOOLEAN | Có đang hoạt động hay không |\n| `created_at` | TIMESTAMPTZ | Thời điểm tạo do cơ sở dữ liệu ghi nhận |"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const body = pm.response.json();",
+                      "if (body.iRc === 1 && body.data && body.data[0] && body.data[0].customer_id != null) pm.collectionVariables.set('customer_id', String(body.data[0].customer_id));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "03.4 Xóa customers (customers_delete)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"customers_delete\",\n  \"data\": {\n    \"customer_id\": \"{{customer_id}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Xóa một bản ghi bằng duy nhất khóa chính `customer_id`. Thao tác có thể bị từ chối khi bản ghi đang được tham chiếu bởi dữ liệu khác. Chỉ ADMIN hoặc MANAGER. Với dữ liệu đã phát sinh nghiệp vụ, nên ưu tiên đặt `is_active=false` thay vì xóa.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `customer_id` | BIGINT | Có | Id khách hàng |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `success` | BOOLEAN | Kết quả xóa bản ghi |"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "11.04 Địa chỉ khách hàng (customers_addresses)",
+          "description": "Bảng `sales.customers_addresses`; khóa chính `address_id`. Chỉ ADMIN hoặc MANAGER.",
+          "item": [
+            {
+              "name": "04.1 Danh sách customers_addresses (customers_addresses_get_all)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"customers_addresses_get_all\",\n  \"data\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Lấy toàn bộ bản ghi `sales.customers_addresses`. Lệnh hiện không hỗ trợ `page`/ `page_size`. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**: `{}` (không cần tham số).\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `address_id` | BIGINT | Id địa chỉ |\n| `customer_id` | BIGINT | Id khách hàng |\n| `recipient_name` | TEXT | Tên người nhận |\n| `phone` | TEXT | Số điện thoại |\n| `address_line` | TEXT | Địa chỉ chi tiết |\n| `ward` | TEXT / null | Phường/xã |\n| `district` | TEXT / null | Quận/huyện |\n| `province` | TEXT | Tỉnh/thành phố |\n| `is_default` | BOOLEAN | Có phải địa chỉ mặc định hay không |\n| `created_at` | TIMESTAMPTZ | Thời điểm tạo do cơ sở dữ liệu ghi nhận |"
+              },
+              "response": []
+            },
+            {
+              "name": "04.2 Chi tiết customers_addresses (customers_addresses_get_by_id)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"customers_addresses_get_by_id\",\n  \"data\": {\n    \"address_id\": \"{{address_id}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Lấy một bản ghi `sales.customers_addresses` theo khóa chính `address_id`. Không tìm thấy bản ghi sẽ trả lỗi. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `address_id` | BIGINT | Có | Id địa chỉ |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `address_id` | BIGINT | Id địa chỉ |\n| `customer_id` | BIGINT | Id khách hàng |\n| `recipient_name` | TEXT | Tên người nhận |\n| `phone` | TEXT | Số điện thoại |\n| `address_line` | TEXT | Địa chỉ chi tiết |\n| `ward` | TEXT / null | Phường/xã |\n| `district` | TEXT / null | Quận/huyện |\n| `province` | TEXT | Tỉnh/thành phố |\n| `is_default` | BOOLEAN | Có phải địa chỉ mặc định hay không |\n| `created_at` | TIMESTAMPTZ | Thời điểm tạo do cơ sở dữ liệu ghi nhận |"
+              },
+              "response": []
+            },
+            {
+              "name": "04.3 Thêm / sửa customers_addresses (customers_addresses_save)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"customers_addresses_save\",\n  \"data\": {\n    \"customer_id\": \"{{customer_id}}\",\n    \"recipient_name\": \"Nguyen Van A\",\n    \"phone\": \"0900000000\",\n    \"address_line\": \"10 Example Street\",\n    \"ward\": \"Ward 1\",\n    \"district\": \"District 1\",\n    \"province\": \"Ho Chi Minh City\",\n    \"is_default\": true\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Tạo mới nếu không gửi `address_id`; cập nhật nếu gửi khóa chính hiện có. Chỉ các cột có trong `data` được ghi; cột không gửi được giữ nguyên khi cập nhật. Không gửi `created_at` (cơ sở dữ liệu quản lý); trường không tồn tại bị từ chối. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `address_id` | BIGINT | Không | Id địa chỉ |\n| `customer_id` | BIGINT | Có | Id khách hàng |\n| `recipient_name` | TEXT | Có | Tên người nhận |\n| `phone` | TEXT | Có | Số điện thoại |\n| `address_line` | TEXT | Có | Địa chỉ chi tiết |\n| `ward` | TEXT / null | Không | Phường/xã |\n| `district` | TEXT / null | Không | Quận/huyện |\n| `province` | TEXT | Có | Tỉnh/thành phố |\n| `is_default` | BOOLEAN | Không | Có phải địa chỉ mặc định hay không |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `address_id` | BIGINT | Id địa chỉ |\n| `customer_id` | BIGINT | Id khách hàng |\n| `recipient_name` | TEXT | Tên người nhận |\n| `phone` | TEXT | Số điện thoại |\n| `address_line` | TEXT | Địa chỉ chi tiết |\n| `ward` | TEXT / null | Phường/xã |\n| `district` | TEXT / null | Quận/huyện |\n| `province` | TEXT | Tỉnh/thành phố |\n| `is_default` | BOOLEAN | Có phải địa chỉ mặc định hay không |\n| `created_at` | TIMESTAMPTZ | Thời điểm tạo do cơ sở dữ liệu ghi nhận |"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const body = pm.response.json();",
+                      "if (body.iRc === 1 && body.data && body.data[0] && body.data[0].address_id != null) pm.collectionVariables.set('address_id', String(body.data[0].address_id));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "04.4 Xóa customers_addresses (customers_addresses_delete)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"customers_addresses_delete\",\n  \"data\": {\n    \"address_id\": \"{{address_id}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Xóa một bản ghi bằng duy nhất khóa chính `address_id`. Thao tác có thể bị từ chối khi bản ghi đang được tham chiếu bởi dữ liệu khác. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `address_id` | BIGINT | Có | Id địa chỉ |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `success` | BOOLEAN | Kết quả xóa bản ghi |"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "11.05 Địa điểm (locations)",
+          "description": "Bảng `sales.locations`; khóa chính `location_id`. Chỉ ADMIN hoặc MANAGER.",
+          "item": [
+            {
+              "name": "05.1 Danh sách locations (locations_get_all)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"locations_get_all\",\n  \"data\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Lấy toàn bộ bản ghi `sales.locations`. Lệnh hiện không hỗ trợ `page`/ `page_size`. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**: `{}` (không cần tham số).\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `location_id` | BIGINT | Id địa điểm/kho |\n| `location_code` | TEXT | Mã địa điểm |\n| `location_name` | TEXT | Tên địa điểm |\n| `location_type` | TEXT | Loại: STORE, WAREHOUSE hoặc STORE_WAREHOUSE |\n| `address_line` | TEXT / null | Địa chỉ chi tiết |\n| `province` | TEXT / null | Tỉnh/thành phố |\n| `can_hold_stock` | BOOLEAN | Địa điểm có thể giữ tồn kho hay không |\n| `allocation_priority` | INTEGER | Độ ưu tiên phân bổ tồn; số nhỏ được ưu tiên trước |\n| `is_active` | BOOLEAN | Có đang hoạt động hay không |\n| `created_at` | TIMESTAMPTZ | Thời điểm tạo do cơ sở dữ liệu ghi nhận |"
+              },
+              "response": []
+            },
+            {
+              "name": "05.2 Chi tiết locations (locations_get_by_id)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"locations_get_by_id\",\n  \"data\": {\n    \"location_id\": \"{{location_id}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Lấy một bản ghi `sales.locations` theo khóa chính `location_id`. Không tìm thấy bản ghi sẽ trả lỗi. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `location_id` | BIGINT | Có | Id địa điểm/kho |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `location_id` | BIGINT | Id địa điểm/kho |\n| `location_code` | TEXT | Mã địa điểm |\n| `location_name` | TEXT | Tên địa điểm |\n| `location_type` | TEXT | Loại: STORE, WAREHOUSE hoặc STORE_WAREHOUSE |\n| `address_line` | TEXT / null | Địa chỉ chi tiết |\n| `province` | TEXT / null | Tỉnh/thành phố |\n| `can_hold_stock` | BOOLEAN | Địa điểm có thể giữ tồn kho hay không |\n| `allocation_priority` | INTEGER | Độ ưu tiên phân bổ tồn; số nhỏ được ưu tiên trước |\n| `is_active` | BOOLEAN | Có đang hoạt động hay không |\n| `created_at` | TIMESTAMPTZ | Thời điểm tạo do cơ sở dữ liệu ghi nhận |"
+              },
+              "response": []
+            },
+            {
+              "name": "05.3 Thêm / sửa locations (locations_save)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"locations_save\",\n  \"data\": {\n    \"location_code\": \"STORE_TEST\",\n    \"location_name\": \"Test Store\",\n    \"location_type\": \"STORE\",\n    \"address_line\": \"1 Example Street\",\n    \"province\": \"Ha Noi\",\n    \"can_hold_stock\": true,\n    \"allocation_priority\": 100,\n    \"is_active\": true\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Tạo mới nếu không gửi `location_id`; cập nhật nếu gửi khóa chính hiện có. Chỉ các cột có trong `data` được ghi; cột không gửi được giữ nguyên khi cập nhật. Không gửi `created_at` (cơ sở dữ liệu quản lý); trường không tồn tại bị từ chối. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `location_id` | BIGINT | Không | Id địa điểm/kho |\n| `location_code` | TEXT | Có | Mã địa điểm |\n| `location_name` | TEXT | Có | Tên địa điểm |\n| `location_type` | TEXT | Có | Loại: STORE, WAREHOUSE hoặc STORE_WAREHOUSE |\n| `address_line` | TEXT / null | Không | Địa chỉ chi tiết |\n| `province` | TEXT / null | Không | Tỉnh/thành phố |\n| `can_hold_stock` | BOOLEAN | Không | Địa điểm có thể giữ tồn kho hay không |\n| `allocation_priority` | INTEGER | Không | Độ ưu tiên phân bổ tồn; số nhỏ được ưu tiên trước |\n| `is_active` | BOOLEAN | Không | Có đang hoạt động hay không |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `location_id` | BIGINT | Id địa điểm/kho |\n| `location_code` | TEXT | Mã địa điểm |\n| `location_name` | TEXT | Tên địa điểm |\n| `location_type` | TEXT | Loại: STORE, WAREHOUSE hoặc STORE_WAREHOUSE |\n| `address_line` | TEXT / null | Địa chỉ chi tiết |\n| `province` | TEXT / null | Tỉnh/thành phố |\n| `can_hold_stock` | BOOLEAN | Địa điểm có thể giữ tồn kho hay không |\n| `allocation_priority` | INTEGER | Độ ưu tiên phân bổ tồn; số nhỏ được ưu tiên trước |\n| `is_active` | BOOLEAN | Có đang hoạt động hay không |\n| `created_at` | TIMESTAMPTZ | Thời điểm tạo do cơ sở dữ liệu ghi nhận |"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const body = pm.response.json();",
+                      "if (body.iRc === 1 && body.data && body.data[0] && body.data[0].location_id != null) pm.collectionVariables.set('location_id', String(body.data[0].location_id));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "05.4 Xóa locations (locations_delete)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"locations_delete\",\n  \"data\": {\n    \"location_id\": \"{{location_id}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Xóa một bản ghi bằng duy nhất khóa chính `location_id`. Thao tác có thể bị từ chối khi bản ghi đang được tham chiếu bởi dữ liệu khác. Chỉ ADMIN hoặc MANAGER. Với dữ liệu đã phát sinh nghiệp vụ, nên ưu tiên đặt `is_active=false` thay vì xóa.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `location_id` | BIGINT | Có | Id địa điểm/kho |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `success` | BOOLEAN | Kết quả xóa bản ghi |"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "11.06 Danh mục sản phẩm (products_categories)",
+          "description": "Bảng `sales.products_categories`; khóa chính `category_id`. Chỉ ADMIN hoặc MANAGER.",
+          "item": [
+            {
+              "name": "06.1 Danh sách products_categories (products_categories_get_all)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"products_categories_get_all\",\n  \"data\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Lấy toàn bộ bản ghi `sales.products_categories`. Lệnh hiện không hỗ trợ `page`/ `page_size`. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**: `{}` (không cần tham số).\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `category_id` | BIGINT | Id danh mục sản phẩm |\n| `parent_id` | BIGINT / null | Id danh mục cha; null nếu là danh mục gốc |\n| `category_code` | TEXT | Mã danh mục |\n| `category_name` | TEXT | Tên danh mục |\n| `is_active` | BOOLEAN | Có đang hoạt động hay không |"
+              },
+              "response": []
+            },
+            {
+              "name": "06.2 Chi tiết products_categories (products_categories_get_by_id)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"products_categories_get_by_id\",\n  \"data\": {\n    \"category_id\": \"{{category_id}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Lấy một bản ghi `sales.products_categories` theo khóa chính `category_id`. Không tìm thấy bản ghi sẽ trả lỗi. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `category_id` | BIGINT | Có | Id danh mục sản phẩm |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `category_id` | BIGINT | Id danh mục sản phẩm |\n| `parent_id` | BIGINT / null | Id danh mục cha; null nếu là danh mục gốc |\n| `category_code` | TEXT | Mã danh mục |\n| `category_name` | TEXT | Tên danh mục |\n| `is_active` | BOOLEAN | Có đang hoạt động hay không |"
+              },
+              "response": []
+            },
+            {
+              "name": "06.3 Thêm / sửa products_categories (products_categories_save)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"products_categories_save\",\n  \"data\": {\n    \"parent_id\": null,\n    \"category_code\": \"PHONE_TEST\",\n    \"category_name\": \"Test Phones\",\n    \"is_active\": true\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Tạo mới nếu không gửi `category_id`; cập nhật nếu gửi khóa chính hiện có. Chỉ các cột có trong `data` được ghi; cột không gửi được giữ nguyên khi cập nhật. Không gửi `created_at` (cơ sở dữ liệu quản lý); trường không tồn tại bị từ chối. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `category_id` | BIGINT | Không | Id danh mục sản phẩm |\n| `parent_id` | BIGINT / null | Không | Id danh mục cha; null nếu là danh mục gốc |\n| `category_code` | TEXT | Có | Mã danh mục |\n| `category_name` | TEXT | Có | Tên danh mục |\n| `is_active` | BOOLEAN | Không | Có đang hoạt động hay không |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `category_id` | BIGINT | Id danh mục sản phẩm |\n| `parent_id` | BIGINT / null | Id danh mục cha; null nếu là danh mục gốc |\n| `category_code` | TEXT | Mã danh mục |\n| `category_name` | TEXT | Tên danh mục |\n| `is_active` | BOOLEAN | Có đang hoạt động hay không |"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const body = pm.response.json();",
+                      "if (body.iRc === 1 && body.data && body.data[0] && body.data[0].category_id != null) pm.collectionVariables.set('category_id', String(body.data[0].category_id));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "06.4 Xóa products_categories (products_categories_delete)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"products_categories_delete\",\n  \"data\": {\n    \"category_id\": \"{{category_id}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Xóa một bản ghi bằng duy nhất khóa chính `category_id`. Thao tác có thể bị từ chối khi bản ghi đang được tham chiếu bởi dữ liệu khác. Chỉ ADMIN hoặc MANAGER. Với dữ liệu đã phát sinh nghiệp vụ, nên ưu tiên đặt `is_active=false` thay vì xóa.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `category_id` | BIGINT | Có | Id danh mục sản phẩm |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `success` | BOOLEAN | Kết quả xóa bản ghi |"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "11.07 Nhóm thuế (products_tax_categories)",
+          "description": "Bảng `sales.products_tax_categories`; khóa chính `tax_category_id`. Chỉ ADMIN hoặc MANAGER.",
+          "item": [
+            {
+              "name": "07.1 Danh sách products_tax_categories (products_tax_categories_get_all)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"products_tax_categories_get_all\",\n  \"data\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Lấy toàn bộ bản ghi `sales.products_tax_categories`. Lệnh hiện không hỗ trợ `page`/ `page_size`. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**: `{}` (không cần tham số).\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `tax_category_id` | BIGINT | Id nhóm thuế |\n| `tax_code` | TEXT | Mã nhóm thuế |\n| `tax_name` | TEXT | Tên nhóm thuế |\n| `is_active` | BOOLEAN | Có đang hoạt động hay không |"
+              },
+              "response": []
+            },
+            {
+              "name": "07.2 Chi tiết products_tax_categories (products_tax_categories_get_by_id)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"products_tax_categories_get_by_id\",\n  \"data\": {\n    \"tax_category_id\": \"{{tax_category_id}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Lấy một bản ghi `sales.products_tax_categories` theo khóa chính `tax_category_id`. Không tìm thấy bản ghi sẽ trả lỗi. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `tax_category_id` | BIGINT | Có | Id nhóm thuế |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `tax_category_id` | BIGINT | Id nhóm thuế |\n| `tax_code` | TEXT | Mã nhóm thuế |\n| `tax_name` | TEXT | Tên nhóm thuế |\n| `is_active` | BOOLEAN | Có đang hoạt động hay không |"
+              },
+              "response": []
+            },
+            {
+              "name": "07.3 Thêm / sửa products_tax_categories (products_tax_categories_save)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"products_tax_categories_save\",\n  \"data\": {\n    \"tax_code\": \"VAT_TEST\",\n    \"tax_name\": \"Test VAT\",\n    \"is_active\": true\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Tạo mới nếu không gửi `tax_category_id`; cập nhật nếu gửi khóa chính hiện có. Chỉ các cột có trong `data` được ghi; cột không gửi được giữ nguyên khi cập nhật. Không gửi `created_at` (cơ sở dữ liệu quản lý); trường không tồn tại bị từ chối. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `tax_category_id` | BIGINT | Không | Id nhóm thuế |\n| `tax_code` | TEXT | Có | Mã nhóm thuế |\n| `tax_name` | TEXT | Có | Tên nhóm thuế |\n| `is_active` | BOOLEAN | Không | Có đang hoạt động hay không |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `tax_category_id` | BIGINT | Id nhóm thuế |\n| `tax_code` | TEXT | Mã nhóm thuế |\n| `tax_name` | TEXT | Tên nhóm thuế |\n| `is_active` | BOOLEAN | Có đang hoạt động hay không |"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const body = pm.response.json();",
+                      "if (body.iRc === 1 && body.data && body.data[0] && body.data[0].tax_category_id != null) pm.collectionVariables.set('tax_category_id', String(body.data[0].tax_category_id));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "07.4 Xóa products_tax_categories (products_tax_categories_delete)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"products_tax_categories_delete\",\n  \"data\": {\n    \"tax_category_id\": \"{{tax_category_id}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Xóa một bản ghi bằng duy nhất khóa chính `tax_category_id`. Thao tác có thể bị từ chối khi bản ghi đang được tham chiếu bởi dữ liệu khác. Chỉ ADMIN hoặc MANAGER. Với dữ liệu đã phát sinh nghiệp vụ, nên ưu tiên đặt `is_active=false` thay vì xóa.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `tax_category_id` | BIGINT | Có | Id nhóm thuế |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `success` | BOOLEAN | Kết quả xóa bản ghi |"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "11.08 Mức thuế (products_tax_rates)",
+          "description": "Bảng `sales.products_tax_rates`; khóa chính `tax_rate_id`. Chỉ ADMIN hoặc MANAGER.",
+          "item": [
+            {
+              "name": "08.1 Danh sách products_tax_rates (products_tax_rates_get_all)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"products_tax_rates_get_all\",\n  \"data\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Lấy toàn bộ bản ghi `sales.products_tax_rates`. Lệnh hiện không hỗ trợ `page`/ `page_size`. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**: `{}` (không cần tham số).\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `tax_rate_id` | BIGINT | Id mức thuế |\n| `tax_category_id` | BIGINT | Id nhóm thuế |\n| `rate_percent` | NUMERIC(5,2) | Thuế suất phần trăm |\n| `valid_from` | TIMESTAMPTZ | Thời điểm bắt đầu hiệu lực, ISO-8601 kèm múi giờ |\n| `valid_to` | TIMESTAMPTZ / null | Thời điểm kết thúc hiệu lực |\n| `created_by` | BIGINT / null | Id người tạo |\n| `created_at` | TIMESTAMPTZ | Thời điểm tạo do cơ sở dữ liệu ghi nhận |"
+              },
+              "response": []
+            },
+            {
+              "name": "08.2 Chi tiết products_tax_rates (products_tax_rates_get_by_id)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"products_tax_rates_get_by_id\",\n  \"data\": {\n    \"tax_rate_id\": \"{{tax_rate_id}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Lấy một bản ghi `sales.products_tax_rates` theo khóa chính `tax_rate_id`. Không tìm thấy bản ghi sẽ trả lỗi. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `tax_rate_id` | BIGINT | Có | Id mức thuế |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `tax_rate_id` | BIGINT | Id mức thuế |\n| `tax_category_id` | BIGINT | Id nhóm thuế |\n| `rate_percent` | NUMERIC(5,2) | Thuế suất phần trăm |\n| `valid_from` | TIMESTAMPTZ | Thời điểm bắt đầu hiệu lực, ISO-8601 kèm múi giờ |\n| `valid_to` | TIMESTAMPTZ / null | Thời điểm kết thúc hiệu lực |\n| `created_by` | BIGINT / null | Id người tạo |\n| `created_at` | TIMESTAMPTZ | Thời điểm tạo do cơ sở dữ liệu ghi nhận |"
+              },
+              "response": []
+            },
+            {
+              "name": "08.3 Thêm / sửa products_tax_rates (products_tax_rates_save)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"products_tax_rates_save\",\n  \"data\": {\n    \"tax_category_id\": \"{{tax_category_id}}\",\n    \"rate_percent\": 10,\n    \"valid_from\": \"2026-01-01T00:00:00+07:00\",\n    \"valid_to\": null\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Tạo mới nếu không gửi `tax_rate_id`; cập nhật nếu gửi khóa chính hiện có. Chỉ các cột có trong `data` được ghi; cột không gửi được giữ nguyên khi cập nhật. Không gửi `created_at` (cơ sở dữ liệu quản lý); trường không tồn tại bị từ chối. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `tax_rate_id` | BIGINT | Không | Id mức thuế |\n| `tax_category_id` | BIGINT | Có | Id nhóm thuế |\n| `rate_percent` | NUMERIC(5,2) | Có | Thuế suất phần trăm |\n| `valid_from` | TIMESTAMPTZ | Có | Thời điểm bắt đầu hiệu lực, ISO-8601 kèm múi giờ |\n| `valid_to` | TIMESTAMPTZ / null | Không | Thời điểm kết thúc hiệu lực |\n| `created_by` | BIGINT / null | Không | Id người tạo |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `tax_rate_id` | BIGINT | Id mức thuế |\n| `tax_category_id` | BIGINT | Id nhóm thuế |\n| `rate_percent` | NUMERIC(5,2) | Thuế suất phần trăm |\n| `valid_from` | TIMESTAMPTZ | Thời điểm bắt đầu hiệu lực, ISO-8601 kèm múi giờ |\n| `valid_to` | TIMESTAMPTZ / null | Thời điểm kết thúc hiệu lực |\n| `created_by` | BIGINT / null | Id người tạo |\n| `created_at` | TIMESTAMPTZ | Thời điểm tạo do cơ sở dữ liệu ghi nhận |"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const body = pm.response.json();",
+                      "if (body.iRc === 1 && body.data && body.data[0] && body.data[0].tax_rate_id != null) pm.collectionVariables.set('tax_rate_id', String(body.data[0].tax_rate_id));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "08.4 Xóa products_tax_rates (products_tax_rates_delete)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"products_tax_rates_delete\",\n  \"data\": {\n    \"tax_rate_id\": \"{{tax_rate_id}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Xóa một bản ghi bằng duy nhất khóa chính `tax_rate_id`. Thao tác có thể bị từ chối khi bản ghi đang được tham chiếu bởi dữ liệu khác. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `tax_rate_id` | BIGINT | Có | Id mức thuế |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `success` | BOOLEAN | Kết quả xóa bản ghi |"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "11.09 Sản phẩm (products)",
+          "description": "Bảng `sales.products`; khóa chính `product_id`. Chỉ ADMIN hoặc MANAGER.",
+          "item": [
+            {
+              "name": "09.1 Danh sách products (products_get_all)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"products_get_all\",\n  \"data\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Lấy toàn bộ bản ghi `sales.products`. Lệnh hiện không hỗ trợ `page`/ `page_size`. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**: `{}` (không cần tham số).\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `product_id` | BIGINT | Id sản phẩm |\n| `category_id` | BIGINT / null | Id danh mục sản phẩm |\n| `tax_category_id` | BIGINT | Id nhóm thuế |\n| `sku` | TEXT | Mã SKU duy nhất |\n| `product_name` | TEXT | Tên sản phẩm |\n| `unit_code` | TEXT | Mã đơn vị tính |\n| `is_active` | BOOLEAN | Có đang hoạt động hay không |\n| `created_at` | TIMESTAMPTZ | Thời điểm tạo do cơ sở dữ liệu ghi nhận |"
+              },
+              "response": []
+            },
+            {
+              "name": "09.2 Chi tiết products (products_get_by_id)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"products_get_by_id\",\n  \"data\": {\n    \"product_id\": \"{{product_id}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Lấy một bản ghi `sales.products` theo khóa chính `product_id`. Không tìm thấy bản ghi sẽ trả lỗi. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `product_id` | BIGINT | Có | Id sản phẩm |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `product_id` | BIGINT | Id sản phẩm |\n| `category_id` | BIGINT / null | Id danh mục sản phẩm |\n| `tax_category_id` | BIGINT | Id nhóm thuế |\n| `sku` | TEXT | Mã SKU duy nhất |\n| `product_name` | TEXT | Tên sản phẩm |\n| `unit_code` | TEXT | Mã đơn vị tính |\n| `is_active` | BOOLEAN | Có đang hoạt động hay không |\n| `created_at` | TIMESTAMPTZ | Thời điểm tạo do cơ sở dữ liệu ghi nhận |"
+              },
+              "response": []
+            },
+            {
+              "name": "09.3 Thêm / sửa products (products_save)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"products_save\",\n  \"data\": {\n    \"category_id\": \"{{category_id}}\",\n    \"tax_category_id\": \"{{tax_category_id}}\",\n    \"sku\": \"PHONE-001\",\n    \"product_name\": \"Sample Phone\",\n    \"unit_code\": \"PCS\",\n    \"is_active\": true\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Tạo mới nếu không gửi `product_id`; cập nhật nếu gửi khóa chính hiện có. Chỉ các cột có trong `data` được ghi; cột không gửi được giữ nguyên khi cập nhật. Không gửi `created_at` (cơ sở dữ liệu quản lý); trường không tồn tại bị từ chối. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `product_id` | BIGINT | Không | Id sản phẩm |\n| `category_id` | BIGINT / null | Không | Id danh mục sản phẩm |\n| `tax_category_id` | BIGINT | Có | Id nhóm thuế |\n| `sku` | TEXT | Có | Mã SKU duy nhất |\n| `product_name` | TEXT | Có | Tên sản phẩm |\n| `unit_code` | TEXT | Có | Mã đơn vị tính |\n| `is_active` | BOOLEAN | Không | Có đang hoạt động hay không |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `product_id` | BIGINT | Id sản phẩm |\n| `category_id` | BIGINT / null | Id danh mục sản phẩm |\n| `tax_category_id` | BIGINT | Id nhóm thuế |\n| `sku` | TEXT | Mã SKU duy nhất |\n| `product_name` | TEXT | Tên sản phẩm |\n| `unit_code` | TEXT | Mã đơn vị tính |\n| `is_active` | BOOLEAN | Có đang hoạt động hay không |\n| `created_at` | TIMESTAMPTZ | Thời điểm tạo do cơ sở dữ liệu ghi nhận |"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const body = pm.response.json();",
+                      "if (body.iRc === 1 && body.data && body.data[0] && body.data[0].product_id != null) pm.collectionVariables.set('product_id', String(body.data[0].product_id));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "09.4 Xóa products (products_delete)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"products_delete\",\n  \"data\": {\n    \"product_id\": \"{{product_id}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Xóa một bản ghi bằng duy nhất khóa chính `product_id`. Thao tác có thể bị từ chối khi bản ghi đang được tham chiếu bởi dữ liệu khác. Chỉ ADMIN hoặc MANAGER. Với dữ liệu đã phát sinh nghiệp vụ, nên ưu tiên đặt `is_active=false` thay vì xóa.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `product_id` | BIGINT | Có | Id sản phẩm |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `success` | BOOLEAN | Kết quả xóa bản ghi |"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "11.10 Khuyến mãi (promotions)",
+          "description": "Bảng `sales.promotions`; khóa chính `promotion_id`. Chỉ ADMIN hoặc MANAGER.",
+          "item": [
+            {
+              "name": "10.1 Danh sách promotions (promotions_get_all)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"promotions_get_all\",\n  \"data\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Lấy toàn bộ bản ghi `sales.promotions`. Lệnh hiện không hỗ trợ `page`/ `page_size`. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**: `{}` (không cần tham số).\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `promotion_id` | BIGINT | Id chương trình khuyến mãi |\n| `promotion_code` | TEXT | Mã khuyến mãi |\n| `promotion_name` | TEXT | Tên chương trình khuyến mãi |\n| `valid_from` | TIMESTAMPTZ | Thời điểm bắt đầu hiệu lực, ISO-8601 kèm múi giờ |\n| `valid_to` | TIMESTAMPTZ | Thời điểm kết thúc hiệu lực |\n| `is_active` | BOOLEAN | Có đang hoạt động hay không |\n| `created_by` | BIGINT / null | Id người tạo |\n| `created_at` | TIMESTAMPTZ | Thời điểm tạo do cơ sở dữ liệu ghi nhận |"
+              },
+              "response": []
+            },
+            {
+              "name": "10.2 Chi tiết promotions (promotions_get_by_id)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"promotions_get_by_id\",\n  \"data\": {\n    \"promotion_id\": \"{{promotion_id}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Lấy một bản ghi `sales.promotions` theo khóa chính `promotion_id`. Không tìm thấy bản ghi sẽ trả lỗi. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `promotion_id` | BIGINT | Có | Id chương trình khuyến mãi |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `promotion_id` | BIGINT | Id chương trình khuyến mãi |\n| `promotion_code` | TEXT | Mã khuyến mãi |\n| `promotion_name` | TEXT | Tên chương trình khuyến mãi |\n| `valid_from` | TIMESTAMPTZ | Thời điểm bắt đầu hiệu lực, ISO-8601 kèm múi giờ |\n| `valid_to` | TIMESTAMPTZ | Thời điểm kết thúc hiệu lực |\n| `is_active` | BOOLEAN | Có đang hoạt động hay không |\n| `created_by` | BIGINT / null | Id người tạo |\n| `created_at` | TIMESTAMPTZ | Thời điểm tạo do cơ sở dữ liệu ghi nhận |"
+              },
+              "response": []
+            },
+            {
+              "name": "10.3 Thêm / sửa promotions (promotions_save)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"promotions_save\",\n  \"data\": {\n    \"promotion_code\": \"SALE_TEST\",\n    \"promotion_name\": \"Test Sale\",\n    \"valid_from\": \"2026-11-01T00:00:00+07:00\",\n    \"valid_to\": \"2026-12-01T00:00:00+07:00\",\n    \"is_active\": true\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Tạo mới nếu không gửi `promotion_id`; cập nhật nếu gửi khóa chính hiện có. Chỉ các cột có trong `data` được ghi; cột không gửi được giữ nguyên khi cập nhật. Không gửi `created_at` (cơ sở dữ liệu quản lý); trường không tồn tại bị từ chối. Chỉ ADMIN hoặc MANAGER.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `promotion_id` | BIGINT | Không | Id chương trình khuyến mãi |\n| `promotion_code` | TEXT | Có | Mã khuyến mãi |\n| `promotion_name` | TEXT | Có | Tên chương trình khuyến mãi |\n| `valid_from` | TIMESTAMPTZ | Có | Thời điểm bắt đầu hiệu lực, ISO-8601 kèm múi giờ |\n| `valid_to` | TIMESTAMPTZ | Có | Thời điểm kết thúc hiệu lực |\n| `is_active` | BOOLEAN | Không | Có đang hoạt động hay không |\n| `created_by` | BIGINT / null | Không | Id người tạo |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `promotion_id` | BIGINT | Id chương trình khuyến mãi |\n| `promotion_code` | TEXT | Mã khuyến mãi |\n| `promotion_name` | TEXT | Tên chương trình khuyến mãi |\n| `valid_from` | TIMESTAMPTZ | Thời điểm bắt đầu hiệu lực, ISO-8601 kèm múi giờ |\n| `valid_to` | TIMESTAMPTZ | Thời điểm kết thúc hiệu lực |\n| `is_active` | BOOLEAN | Có đang hoạt động hay không |\n| `created_by` | BIGINT / null | Id người tạo |\n| `created_at` | TIMESTAMPTZ | Thời điểm tạo do cơ sở dữ liệu ghi nhận |"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const body = pm.response.json();",
+                      "if (body.iRc === 1 && body.data && body.data[0] && body.data[0].promotion_id != null) pm.collectionVariables.set('promotion_id', String(body.data[0].promotion_id));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "10.4 Xóa promotions (promotions_delete)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cmd\": \"promotions_delete\",\n  \"data\": {\n    \"promotion_id\": \"{{promotion_id}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/backProcess",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "backProcess"
+                  ]
+                },
+                "description": "Xóa một bản ghi bằng duy nhất khóa chính `promotion_id`. Thao tác có thể bị từ chối khi bản ghi đang được tham chiếu bởi dữ liệu khác. Chỉ ADMIN hoặc MANAGER. Với dữ liệu đã phát sinh nghiệp vụ, nên ưu tiên đặt `is_active=false` thay vì xóa.\n\n**Request `data`**\n\n| Trường | Kiểu | Bắt buộc | Mô tả |\n|---|---|---|---|\n| `promotion_id` | BIGINT | Có | Id chương trình khuyến mãi |\n\n**Response**: body gồm `iRc`, `sRs`, `txId`; `data` là mảng các dòng kết quả.\n\n| Cột | Kiểu | Mô tả |\n|---|---|---|\n| `success` | BOOLEAN | Kết quả xóa bản ghi |"
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
