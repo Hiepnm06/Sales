@@ -38,7 +38,9 @@ public class BackProcessService {
         }
 
         String cmd = request.getCmd().trim();
-        long effectiveActorId = actorId != null ? actorId : 1L;
+        if (actorId == null) {
+            return BackProcessResponse.error(txId, "Cần đăng nhập để thực hiện lệnh.");
+        }
 
         String jsonInput = "{}";
         if (request.getData() != null && !request.getData().isNull()) {
@@ -50,7 +52,24 @@ public class BackProcessService {
             }
         }
 
-        String cursorName = "spc_cur_" + System.currentTimeMillis();
+        return executeSerializedCommand(cmd, jsonInput, actorId, txId);
+    }
+
+    public BackProcessResponse executeCommand(String command, Map<String, Object> data, long actorId) {
+        String txId = UUID.randomUUID().toString();
+        if (command == null || command.isBlank()) {
+            return BackProcessResponse.error(txId, "Thiếu tên lệnh.");
+        }
+        try {
+            return executeSerializedCommand(command.trim(), objectMapper.writeValueAsString(data), actorId, txId);
+        } catch (Exception exception) {
+            log.error("[{}] Error serializing command data", txId, exception);
+            return BackProcessResponse.error(txId, "Dữ liệu yêu cầu không hợp lệ.");
+        }
+    }
+
+    private BackProcessResponse executeSerializedCommand(String cmd, String jsonInput, long actorId, String txId) {
+        String cursorName = "spc_cur_" + UUID.randomUUID().toString().replace("-", "");
         String sql = "CALL sales.sales_process_command(?, ?::jsonb, ?, ?::refcursor)";
 
         try (Connection conn = dataSource.getConnection()) {
@@ -58,7 +77,7 @@ public class BackProcessService {
             try (CallableStatement cs = conn.prepareCall(sql)) {
                 cs.setString(1, cmd);
                 cs.setString(2, jsonInput);
-                cs.setLong(3, effectiveActorId);
+                cs.setLong(3, actorId);
                 cs.setString(4, cursorName);
                 cs.registerOutParameter(4, Types.REF_CURSOR);
 

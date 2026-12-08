@@ -8,7 +8,9 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.mock.web.MockHttpSession;
 import org.springframework.web.context.WebApplicationContext;
+import org.example.sales_project.web.SessionAuthService;
 
 import static org.hamcrest.Matchers.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -43,7 +45,8 @@ class BackProcessControllerTest {
         mockMvc.perform(post("/backProcess")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(jsonPayload)
-                .header("X-Actor-Id", 1))
+                .header("X-CSRF-TOKEN", "csrf-test")
+                .session(authenticatedSession()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.iRc").value(1))
                 .andExpect(jsonPath("$.sRs").value("OK"))
@@ -63,7 +66,9 @@ class BackProcessControllerTest {
 
         mockMvc.perform(post("/backProcess")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(jsonPayload))
+                .content(jsonPayload)
+                .header("X-CSRF-TOKEN", "csrf-test")
+                .session(authenticatedSession()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.iRc").value(-1))
                 .andExpect(jsonPath("$.txId").isNotEmpty())
@@ -80,9 +85,32 @@ class BackProcessControllerTest {
 
         mockMvc.perform(post("/backProcess")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(jsonPayload))
+                .content(jsonPayload)
+                .header("X-CSRF-TOKEN", "csrf-test")
+                .session(authenticatedSession()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.iRc").value(-1))
                 .andExpect(jsonPath("$.sRs").value(containsString("Missing 'cmd'")));
+    }
+
+    @Test
+    void testActorHeadersCannotAuthenticateRequest() throws Exception {
+        MockHttpSession anonymousSession = new MockHttpSession();
+        anonymousSession.setAttribute(SessionAuthService.CSRF_SESSION_ATTRIBUTE, "csrf-test");
+        mockMvc.perform(post("/backProcess")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"cmd\":\"non_existing_cmd\",\"data\":{}}")
+                .header("X-Actor-Id", 1)
+                .header("X-User-Id", 1)
+                .header("X-CSRF-TOKEN", "csrf-test")
+                .session(anonymousSession))
+                .andExpect(status().isUnauthorized());
+    }
+
+    private MockHttpSession authenticatedSession() {
+        MockHttpSession session = new MockHttpSession();
+        session.setAttribute(SessionAuthService.USER_ID_ATTRIBUTE, 1L);
+        session.setAttribute(SessionAuthService.CSRF_SESSION_ATTRIBUTE, "csrf-test");
+        return session;
     }
 }
