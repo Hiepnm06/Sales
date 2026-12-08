@@ -1,12 +1,13 @@
 package org.example.sales_project.dispatcher.controller;
 
+import jakarta.servlet.http.HttpSession;
 import org.example.sales_project.dispatcher.dto.BackProcessRequest;
 import org.example.sales_project.dispatcher.dto.BackProcessResponse;
 import org.example.sales_project.dispatcher.service.BackProcessService;
+import org.example.sales_project.web.SessionAuthService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
-import tools.jackson.databind.json.JsonMapper;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,47 +20,31 @@ public class BackProcessController {
     private static final Logger log = LoggerFactory.getLogger(BackProcessController.class);
 
     private final BackProcessService backProcessService;
-    private final JsonMapper jsonMapper = JsonMapper.builder().build();
+    private final SessionAuthService auth;
 
-    public BackProcessController(BackProcessService backProcessService) {
+    public BackProcessController(BackProcessService backProcessService, SessionAuthService auth) {
         this.backProcessService = backProcessService;
+        this.auth = auth;
     }
 
     @PostMapping
     public ResponseEntity<BackProcessResponse> handleBackProcess(
             @RequestBody BackProcessRequest request,
-            @RequestHeader(value = "X-Actor-Id", required = false) Long actorIdHeader,
-            @RequestHeader(value = "X-User-Id", required = false) Long userIdHeader
+            HttpSession session,
+            @RequestHeader(value = "X-CSRF-TOKEN", required = false) String csrfToken
     ) {
         String txId = UUID.randomUUID().toString();
         MDC.put("traceId", txId);
 
         try {
-            Long actorId = actorIdHeader != null ? actorIdHeader : (userIdHeader != null ? userIdHeader : 1L);
+            auth.verifyCsrf(session, csrfToken);
+            Long actorId = auth.requireUserId(session);
 
             String cmd = request != null ? request.getCmd() : "null";
-            String dataJson = "{}";
-            if (request != null && request.getData() != null) {
-                try {
-                    dataJson = jsonMapper.writeValueAsString(request.getData());
-                } catch (Exception ignored) {
-                    dataJson = String.valueOf(request.getData());
-                }
-            }
-
-            // Ghi log Request: cmd=..., actorId=..., data={...}
-            log.info("Request: cmd={}, actorId={}, data={}", cmd, actorId, dataJson);
+            log.info("Request: cmd={}, actorId={}", cmd, actorId);
 
             BackProcessResponse response = backProcessService.executeCommand(request, actorId, txId);
-
-            // Ghi log Response dạng JSON
-            String responseJson;
-            try {
-                responseJson = jsonMapper.writeValueAsString(response);
-            } catch (Exception ignored) {
-                responseJson = response.toString();
-            }
-            log.info("Response: {}", responseJson);
+            log.info("Response: cmd={}, txId={}, iRc={}", cmd, txId, response.getiRc());
 
             return ResponseEntity.ok(response);
         } finally {

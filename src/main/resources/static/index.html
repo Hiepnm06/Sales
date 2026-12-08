@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153a31">
+  <title>Chợ Nhà Mình | Bán hàng & kho</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Chợ Nhà Mình - Trang chủ">
+      <span class="brand-mark">C</span>
+      <span><strong>Chợ Nhà Mình</strong><small>BÁN HÀNG · KHO VẬN</small></span>
+    </a>
+    <div id="accountArea" class="account-area"></div>
+  </header>
+
+  <main class="page">
+    <section id="authView" class="auth-layout">
+      <div class="welcome-card">
+        <p class="eyebrow">MUA SẮM THUẬN TIỆN, VẬN HÀNH GỌN GÀNG</p>
+        <h1>Từ quầy hàng<br>đến tận cửa nhà.</h1>
+        <p class="muted">Khám phá sản phẩm, đặt hàng và theo dõi đơn. Nhân viên có thể đăng nhập để xử lý bán hàng và kho.</p>
+        <div class="welcome-stats"><span>Đặt hàng trực tuyến</span><span>Theo dõi tồn kho</span></div>
+      </div>
+      <div class="panel auth-panel">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-auth-tab="login" type="button">Đăng nhập</button>
+          <button class="tab" data-auth-tab="register" type="button">Tạo tài khoản</button>
+        </div>
+        <form id="loginForm" class="form-grid">
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Mật khẩu<input name="password" type="password" autocomplete="current-password" required></label>
+          <button class="button primary wide" type="submit">Đăng nhập</button>
+        </form>
+        <form id="registerForm" class="form-grid hidden">
+          <label>Họ và tên<input name="displayName" autocomplete="name" required maxlength="200"></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Số điện thoại<input name="phone" type="tel" autocomplete="tel" required maxlength="40"></label>
+          <label>Mật khẩu <small>(ít nhất 10 ký tự)</small><input name="password" type="password" autocomplete="new-password" minlength="10" required></label>
+          <button class="button primary wide" type="submit">Tạo tài khoản khách hàng</button>
+          <p class="fine-print">Tài khoản mới chỉ có quyền khách hàng. Vai trò nhân viên do quản trị hệ thống cấp.</p>
+        </form>
+        <p id="authMessage" class="message" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="appView" class="hidden">
+      <div class="hero-strip">
+        <div><p class="eyebrow">CỬA HÀNG TRỰC TUYẾN</p><h1>Chọn món bạn cần.</h1><p class="muted">Giá bán đã duyệt và tồn khả dụng được cập nhật từ hệ thống.</p></div>
+        <div class="hero-icon" aria-hidden="true">✳</div>
+      </div>
+      <nav id="mainNav" class="main-nav" aria-label="Chức năng"></nav>
+      <div id="mainMessage" class="message" aria-live="polite"></div>
+      <section id="content"></section>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

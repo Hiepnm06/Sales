@@ -1,0 +1,547 @@
+2026-12-07 14:05:36.893 [restartedMain] INFO  o.e.s.SalesProjectApplication - [traceId=] Starting SalesProjectApplication using Java 21.0.2 with PID 15564 (C:\Ttap\Sales_spring\Sales_project\target\classes started by minhh in C:\Ttap\Sales_spring\Sales_project)
+2026-12-07 14:05:36.900 [restartedMain] INFO  o.e.s.SalesProjectApplication - [traceId=] No active profile set, falling back to 1 default profile: "default"
+2026-12-07 14:05:36.969 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - [traceId=] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-07 14:05:36.969 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - [traceId=] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-07 14:05:38.397 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - [traceId=] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07 14:05:38.430 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - [traceId=] Finished Spring Data repository scanning in 17 ms. Found 0 JPA repository interfaces.
+2026-12-07 14:05:39.279 [restartedMain] INFO  o.s.boot.tomcat.TomcatWebServer - [traceId=] Tomcat initialized with port 8080 (http)
+2026-12-07 14:05:39.300 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - [traceId=] Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-07 14:05:39.302 [restartedMain] INFO  o.a.catalina.core.StandardService - [traceId=] Starting service [Tomcat]
+2026-12-07 14:05:39.302 [restartedMain] INFO  o.a.catalina.core.StandardEngine - [traceId=] Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-07 14:05:39.378 [restartedMain] INFO  o.s.b.w.c.s.WebApplicationContextInitializer - [traceId=] Root WebApplicationContext: initialization completed in 2408 ms
+2026-12-07 14:05:39.542 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Starting...
+2026-12-07 14:05:40.024 [restartedMain] INFO  com.zaxxer.hikari.pool.HikariPool - [traceId=] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5686b99f
+2026-12-07 14:05:40.025 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Start completed.
+2026-12-07 14:05:41.336 [restartedMain] INFO  org.hibernate.orm.jpa - [traceId=] HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-07 14:05:41.435 [restartedMain] INFO  org.hibernate.orm.core - [traceId=] HHH000001: Hibernate ORM core version 7.4.13.Final
+2026-12-07 14:05:42.587 [restartedMain] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - [traceId=] No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07 14:05:42.818 [restartedMain] INFO  o.hibernate.orm.connections.pooling - [traceId=] HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/Sales?currentSchema=sales]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.7
+	Default catalog/schema: Sales/sales
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-07 14:05:43.802 [restartedMain] INFO  org.hibernate.orm.core - [traceId=] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07 14:05:43.815 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - [traceId=] Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 14:05:44.215 [restartedMain] WARN  o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - [traceId=] spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-07 14:05:44.357 [restartedMain] INFO  o.s.b.w.a.WelcomePageHandlerMapping - [traceId=] Adding welcome page: class path resource [static/index.html]
+2026-12-07 14:05:45.312 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - [traceId=] Starting ProtocolHandler ["http-nio-8080"]
+2026-12-07 14:05:45.335 [restartedMain] INFO  o.s.boot.tomcat.TomcatWebServer - [traceId=] Tomcat started on port 8080 (http) with context path '/'
+2026-12-07 14:05:45.336 [restartedMain] INFO  o.e.s.l.ApplicationStartupListener - [traceId=] đã kết nối, đang lắng nghe ở port: 8080
+2026-12-07 14:05:45.343 [restartedMain] INFO  o.e.s.SalesProjectApplication - [traceId=] Started SalesProjectApplication in 9.274 seconds (process running for 16.204)
+2026-12-07 14:10:01.053 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - [traceId=] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-07 14:10:01.053 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - [traceId=] Initializing Servlet 'dispatcherServlet'
+2026-12-07 14:10:01.076 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - [traceId=] Completed initialization in 23 ms
+2026-12-07 14:10:01.836 [http-nio-8080-exec-7] WARN  o.s.w.s.m.a.ResponseStatusExceptionResolver - [traceId=] Resolved [org.springframework.web.server.ResponseStatusException: 401 UNAUTHORIZED "Vui lòng đăng nhập để tiếp tục."]
+2026-12-07 14:11:12.003 [http-nio-8080-exec-9] WARN  o.s.w.s.m.a.ResponseStatusExceptionResolver - [traceId=] Resolved [org.springframework.web.server.ResponseStatusException: 401 UNAUTHORIZED "Email hoặc mật khẩu không đúng."]
+2026-12-07 14:11:14.430 [http-nio-8080-exec-10] WARN  o.s.w.s.m.a.ResponseStatusExceptionResolver - [traceId=] Resolved [org.springframework.web.server.ResponseStatusException: 401 UNAUTHORIZED "Email hoặc mật khẩu không đúng."]
+2026-12-07 14:11:24.383 [http-nio-8080-exec-1] WARN  o.s.w.s.m.a.ResponseStatusExceptionResolver - [traceId=] Resolved [org.springframework.web.server.ResponseStatusException: 401 UNAUTHORIZED "Email hoặc mật khẩu không đúng."]
+2026-12-07 14:11:32.214 [http-nio-8080-exec-5] WARN  o.s.w.s.m.a.ResponseStatusExceptionResolver - [traceId=] Resolved [org.springframework.web.server.ResponseStatusException: 401 UNAUTHORIZED "Email hoặc mật khẩu không đúng."]
+2026-12-07 14:11:42.409 [http-nio-8080-exec-3] WARN  o.s.w.s.m.a.ResponseStatusExceptionResolver - [traceId=] Resolved [org.springframework.web.server.ResponseStatusException: 401 UNAUTHORIZED "Email hoặc mật khẩu không đúng."]
+2026-12-07 14:11:46.764 [http-nio-8080-exec-2] WARN  o.s.w.s.m.a.ResponseStatusExceptionResolver - [traceId=] Resolved [org.springframework.web.server.ResponseStatusException: 401 UNAUTHORIZED "Email hoặc mật khẩu không đúng."]
+2026-12-07 14:13:26.160 [http-nio-8080-exec-10] WARN  o.s.w.s.m.a.ResponseStatusExceptionResolver - [traceId=] Resolved [org.springframework.web.server.ResponseStatusException: 401 UNAUTHORIZED "Vui lòng đăng nhập để tiếp tục."]
+2026-12-07 14:14:31.010 [http-nio-8080-exec-5] WARN  o.s.w.s.m.a.ResponseStatusExceptionResolver - [traceId=] Resolved [org.springframework.web.server.ResponseStatusException: 401 UNAUTHORIZED "Email hoặc mật khẩu không đúng."]
+2026-12-07 14:14:32.200 [http-nio-8080-exec-3] WARN  o.s.w.s.m.a.ResponseStatusExceptionResolver - [traceId=] Resolved [org.springframework.web.server.ResponseStatusException: 401 UNAUTHORIZED "Email hoặc mật khẩu không đúng."]
+2026-12-07 14:14:57.219 [http-nio-8080-exec-2] WARN  o.s.w.s.m.a.ResponseStatusExceptionResolver - [traceId=] Resolved [org.springframework.web.server.ResponseStatusException: 401 UNAUTHORIZED "Email hoặc mật khẩu không đúng."]
+2026-12-07 14:22:52.521 [http-nio-8080-exec-7] WARN  o.s.w.s.m.a.ResponseStatusExceptionResolver - [traceId=] Resolved [org.springframework.web.server.ResponseStatusException: 401 UNAUTHORIZED "Email hoặc mật khẩu không đúng."]
+2026-12-07 14:22:54.639 [http-nio-8080-exec-1] WARN  o.s.w.s.m.a.ResponseStatusExceptionResolver - [traceId=] Resolved [org.springframework.web.server.ResponseStatusException: 401 UNAUTHORIZED "Vui lòng đăng nhập để tiếp tục."]
+2026-12-07 14:23:07.182 [http-nio-8080-exec-5] WARN  o.s.w.s.m.a.ResponseStatusExceptionResolver - [traceId=] Resolved [org.springframework.web.server.ResponseStatusException: 401 UNAUTHORIZED "Email hoặc mật khẩu không đúng."]
+2026-12-07 14:53:58.657 [main] INFO  o.e.s.StoreApiControllerTest - [traceId=] Starting StoreApiControllerTest using Java 21.0.2 with PID 400 (started by minhh in C:\Ttap\Sales_spring\Sales_project)
+2026-12-07 14:53:58.660 [main] INFO  o.e.s.StoreApiControllerTest - [traceId=] No active profile set, falling back to 1 default profile: "default"
+2026-12-07 14:54:00.279 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - [traceId=] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07 14:54:00.339 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - [traceId=] Finished Spring Data repository scanning in 41 ms. Found 0 JPA repository interfaces.
+2026-12-07 14:54:01.267 [main] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Starting...
+2026-12-07 14:54:01.724 [main] INFO  com.zaxxer.hikari.pool.HikariPool - [traceId=] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6723cce7
+2026-12-07 14:54:01.726 [main] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Start completed.
+2026-12-07 14:54:03.055 [main] INFO  org.hibernate.orm.jpa - [traceId=] HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-07 14:54:03.236 [main] INFO  org.hibernate.orm.core - [traceId=] HHH000001: Hibernate ORM core version 7.4.13.Final
+2026-12-07 14:54:04.358 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - [traceId=] No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07 14:54:04.547 [main] INFO  o.hibernate.orm.connections.pooling - [traceId=] HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/Sales?currentSchema=sales]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.7
+	Default catalog/schema: Sales/sales
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-07 14:54:05.631 [main] INFO  org.hibernate.orm.core - [traceId=] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07 14:54:05.649 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - [traceId=] Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 14:54:06.186 [main] WARN  o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - [traceId=] spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-07 14:54:06.408 [main] INFO  o.s.b.w.a.WelcomePageHandlerMapping - [traceId=] Adding welcome page: class path resource [static/index.html]
+2026-12-07 14:54:07.994 [main] INFO  o.e.s.StoreApiControllerTest - [traceId=] Started StoreApiControllerTest in 10.114 seconds (process running for 14.718)
+2026-12-07 14:54:08.965 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 14:54:08.966 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 14:54:08.968 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 1 ms
+2026-12-07 14:54:09.331 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 14:54:09.331 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 14:54:09.333 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 1 ms
+2026-12-07 14:54:09.355 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 14:54:09.355 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 14:54:09.357 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 2 ms
+2026-12-07 14:54:09.731 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - [traceId=] Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 14:54:09.736 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Shutdown initiated...
+2026-12-07 14:54:09.743 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Shutdown completed.
+2026-12-07 14:55:45.440 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - [traceId=] Restarting due to 1 class path change (0 additions, 1 deletion, 0 modifications)
+2026-12-07 14:55:45.514 [Thread-1] INFO  o.s.boot.tomcat.GracefulShutdown - [traceId=] Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-07 14:55:45.527 [tomcat-shutdown] INFO  o.a.coyote.http11.Http11NioProtocol - [traceId=] Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-07 14:55:45.539 [tomcat-shutdown] INFO  o.s.boot.tomcat.GracefulShutdown - [traceId=] Graceful shutdown complete
+2026-12-07 14:55:45.541 [Thread-1] INFO  o.a.coyote.http11.Http11NioProtocol - [traceId=] Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-07 14:55:45.574 [Thread-1] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - [traceId=] Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 14:55:45.612 [Thread-1] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Shutdown initiated...
+2026-12-07 14:55:45.621 [Thread-1] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Shutdown completed.
+2026-12-07 14:55:46.062 [restartedMain] INFO  o.e.s.SalesProjectApplication - [traceId=] Starting SalesProjectApplication using Java 21.0.2 with PID 15564 (C:\Ttap\Sales_spring\Sales_project\target\classes started by minhh in C:\Ttap\Sales_spring\Sales_project)
+2026-12-07 14:55:46.063 [restartedMain] INFO  o.e.s.SalesProjectApplication - [traceId=] No active profile set, falling back to 1 default profile: "default"
+2026-12-07 14:55:47.278 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - [traceId=] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07 14:55:47.300 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - [traceId=] Finished Spring Data repository scanning in 18 ms. Found 0 JPA repository interfaces.
+2026-12-07 14:55:47.889 [restartedMain] INFO  o.s.boot.tomcat.TomcatWebServer - [traceId=] Tomcat initialized with port 8080 (http)
+2026-12-07 14:55:47.894 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - [traceId=] Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-07 14:55:47.895 [restartedMain] INFO  o.a.catalina.core.StandardService - [traceId=] Starting service [Tomcat]
+2026-12-07 14:55:47.896 [restartedMain] INFO  o.a.catalina.core.StandardEngine - [traceId=] Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-07 14:55:48.056 [restartedMain] INFO  o.s.b.w.c.s.WebApplicationContextInitializer - [traceId=] Root WebApplicationContext: initialization completed in 1984 ms
+2026-12-07 14:55:48.244 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-2 - Starting...
+2026-12-07 14:55:48.334 [restartedMain] INFO  com.zaxxer.hikari.pool.HikariPool - [traceId=] HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@27bcdffe
+2026-12-07 14:55:48.334 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-2 - Start completed.
+2026-12-07 14:55:48.399 [restartedMain] INFO  org.hibernate.orm.jpa - [traceId=] HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-07 14:55:48.556 [restartedMain] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - [traceId=] No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07 14:55:48.585 [restartedMain] INFO  o.hibernate.orm.connections.pooling - [traceId=] HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/Sales?currentSchema=sales]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.7
+	Default catalog/schema: Sales/sales
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-07 14:55:48.672 [restartedMain] INFO  org.hibernate.orm.core - [traceId=] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07 14:55:48.677 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - [traceId=] Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 14:55:48.943 [restartedMain] WARN  o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - [traceId=] spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-07 14:55:48.996 [restartedMain] INFO  o.s.b.w.a.WelcomePageHandlerMapping - [traceId=] Adding welcome page: class path resource [static/index.html]
+2026-12-07 14:55:49.398 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - [traceId=] Starting ProtocolHandler ["http-nio-8080"]
+2026-12-07 14:55:49.402 [restartedMain] INFO  o.s.boot.tomcat.TomcatWebServer - [traceId=] Tomcat started on port 8080 (http) with context path '/'
+2026-12-07 14:55:49.404 [restartedMain] INFO  o.e.s.l.ApplicationStartupListener - [traceId=] đã kết nối, đang lắng nghe ở port: 8080
+2026-12-07 14:55:49.409 [restartedMain] INFO  o.e.s.SalesProjectApplication - [traceId=] Started SalesProjectApplication in 3.482 seconds (process running for 3020.271)
+2026-12-07 14:55:49.414 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - [traceId=] Condition evaluation unchanged
+2026-12-07 14:55:59.997 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - [traceId=] Restarting due to 8 class path changes (0 additions, 8 deletions, 0 modifications)
+2026-12-07 14:55:59.999 [Thread-5] INFO  o.s.boot.tomcat.GracefulShutdown - [traceId=] Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-07 14:56:00.001 [tomcat-shutdown] INFO  o.a.coyote.http11.Http11NioProtocol - [traceId=] Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-07 14:56:00.006 [tomcat-shutdown] INFO  o.s.boot.tomcat.GracefulShutdown - [traceId=] Graceful shutdown complete
+2026-12-07 14:56:00.007 [Thread-5] INFO  o.a.coyote.http11.Http11NioProtocol - [traceId=] Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-07 14:56:00.010 [Thread-5] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - [traceId=] Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 14:56:00.012 [Thread-5] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-2 - Shutdown initiated...
+2026-12-07 14:56:00.021 [Thread-5] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-2 - Shutdown completed.
+2026-12-07 14:56:00.132 [restartedMain] INFO  o.e.s.SalesProjectApplication - [traceId=] Starting SalesProjectApplication using Java 21.0.2 with PID 15564 (C:\Ttap\Sales_spring\Sales_project\target\classes started by minhh in C:\Ttap\Sales_spring\Sales_project)
+2026-12-07 14:56:00.133 [restartedMain] INFO  o.e.s.SalesProjectApplication - [traceId=] No active profile set, falling back to 1 default profile: "default"
+2026-12-07 14:56:00.481 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - [traceId=] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07 14:56:00.487 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - [traceId=] Finished Spring Data repository scanning in 3 ms. Found 0 JPA repository interfaces.
+2026-12-07 14:56:00.671 [restartedMain] INFO  o.s.boot.tomcat.TomcatWebServer - [traceId=] Tomcat initialized with port 8080 (http)
+2026-12-07 14:56:00.672 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - [traceId=] Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-07 14:56:00.672 [restartedMain] INFO  o.a.catalina.core.StandardService - [traceId=] Starting service [Tomcat]
+2026-12-07 14:56:00.673 [restartedMain] INFO  o.a.catalina.core.StandardEngine - [traceId=] Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-07 14:56:00.716 [restartedMain] INFO  o.s.b.w.c.s.WebApplicationContextInitializer - [traceId=] Root WebApplicationContext: initialization completed in 580 ms
+2026-12-07 14:56:00.778 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-3 - Starting...
+2026-12-07 14:56:00.845 [restartedMain] INFO  com.zaxxer.hikari.pool.HikariPool - [traceId=] HikariPool-3 - Added connection org.postgresql.jdbc.PgConnection@7d00b3a0
+2026-12-07 14:56:00.845 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-3 - Start completed.
+2026-12-07 14:56:00.889 [restartedMain] INFO  org.hibernate.orm.jpa - [traceId=] HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-07 14:56:00.971 [restartedMain] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - [traceId=] No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07 14:56:01.009 [restartedMain] INFO  o.hibernate.orm.connections.pooling - [traceId=] HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/Sales?currentSchema=sales]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.7
+	Default catalog/schema: Sales/sales
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-07 14:56:01.083 [restartedMain] INFO  org.hibernate.orm.core - [traceId=] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07 14:56:01.085 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - [traceId=] Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 14:56:01.129 [restartedMain] WARN  o.s.b.w.s.s.c.AnnotationConfigServletWebServerApplicationContext - [traceId=] Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'storeApiController': Lookup method resolution failed
+2026-12-07 14:56:01.129 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - [traceId=] Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 14:56:01.130 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-3 - Shutdown initiated...
+2026-12-07 14:56:01.140 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-3 - Shutdown completed.
+2026-12-07 14:56:01.141 [restartedMain] INFO  o.a.catalina.core.StandardService - [traceId=] Stopping service [Tomcat]
+2026-12-07 14:56:01.153 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - [traceId=] 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-12-07 14:56:01.209 [restartedMain] ERROR o.s.boot.SpringApplication - [traceId=] Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'storeApiController': Lookup method resolution failed
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.checkLookupMethods(AutowiredAnnotationBeanPostProcessor.java:482)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.determineCandidateConstructors(AutowiredAnnotationBeanPostProcessor.java:352)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.determineConstructorsFromBeanPostProcessors(AbstractAutowireCapableBeanFactory.java:1317)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1214)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:563)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:196)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1225)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1191)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1121)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:994)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:621)
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:131)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:744)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:433)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:309)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1353)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1342)
+	at org.example.sales_project.SalesProjectApplication.main(SalesProjectApplication.java:10)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:40)
+Caused by: java.lang.IllegalStateException: Failed to introspect Class [org.example.sales_project.web.StoreApiController] from ClassLoader [org.springframework.boot.devtools.restart.classloader.RestartClassLoader@23724476]
+	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:483)
+	at org.springframework.util.ReflectionUtils.doWithLocalMethods(ReflectionUtils.java:320)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.checkLookupMethods(AutowiredAnnotationBeanPostProcessor.java:460)
+	... 24 common frames omitted
+Caused by: java.lang.NoClassDefFoundError: org/example/sales_project/dispatcher/dto/BackProcessResponse
+	at java.base/java.lang.Class.getDeclaredMethods0(Native Method)
+	at java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3578)
+	at java.base/java.lang.Class.getDeclaredMethods(Class.java:2676)
+	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:465)
+	... 26 common frames omitted
+Caused by: java.lang.ClassNotFoundException: org.example.sales_project.dispatcher.dto.BackProcessResponse
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	at java.base/java.lang.Class.forName0(Native Method)
+	at java.base/java.lang.Class.forName(Class.java:534)
+	at java.base/java.lang.Class.forName(Class.java:513)
+	at org.springframework.boot.devtools.restart.classloader.RestartClassLoader.loadClass(RestartClassLoader.java:111)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	... 30 common frames omitted
+2026-12-07 14:56:02.692 [restartedMain] INFO  o.e.s.SalesProjectApplication - [traceId=] Starting SalesProjectApplication using Java 21.0.2 with PID 15564 (C:\Ttap\Sales_spring\Sales_project\target\classes started by minhh in C:\Ttap\Sales_spring\Sales_project)
+2026-12-07 14:56:02.692 [restartedMain] INFO  o.e.s.SalesProjectApplication - [traceId=] No active profile set, falling back to 1 default profile: "default"
+2026-12-07 14:56:03.409 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - [traceId=] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07 14:56:03.418 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - [traceId=] Finished Spring Data repository scanning in 6 ms. Found 0 JPA repository interfaces.
+2026-12-07 14:56:03.622 [restartedMain] INFO  o.s.boot.tomcat.TomcatWebServer - [traceId=] Tomcat initialized with port 8080 (http)
+2026-12-07 14:56:03.624 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - [traceId=] Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-07 14:56:03.625 [restartedMain] INFO  o.a.catalina.core.StandardService - [traceId=] Starting service [Tomcat]
+2026-12-07 14:56:03.625 [restartedMain] INFO  o.a.catalina.core.StandardEngine - [traceId=] Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-07 14:56:03.658 [restartedMain] INFO  o.s.b.w.c.s.WebApplicationContextInitializer - [traceId=] Root WebApplicationContext: initialization completed in 964 ms
+2026-12-07 14:56:03.701 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-4 - Starting...
+2026-12-07 14:56:03.760 [restartedMain] INFO  com.zaxxer.hikari.pool.HikariPool - [traceId=] HikariPool-4 - Added connection org.postgresql.jdbc.PgConnection@457d465
+2026-12-07 14:56:03.760 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-4 - Start completed.
+2026-12-07 14:56:03.782 [restartedMain] INFO  org.hibernate.orm.jpa - [traceId=] HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-07 14:56:03.821 [restartedMain] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - [traceId=] No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07 14:56:03.837 [restartedMain] INFO  o.hibernate.orm.connections.pooling - [traceId=] HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/Sales?currentSchema=sales]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.7
+	Default catalog/schema: Sales/sales
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-07 14:56:03.862 [restartedMain] INFO  org.hibernate.orm.core - [traceId=] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07 14:56:03.863 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - [traceId=] Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 14:56:03.969 [restartedMain] WARN  o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - [traceId=] spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-07 14:56:04.004 [restartedMain] INFO  o.s.b.w.a.WelcomePageHandlerMapping - [traceId=] Adding welcome page: class path resource [static/index.html]
+2026-12-07 14:56:04.242 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - [traceId=] Starting ProtocolHandler ["http-nio-8080"]
+2026-12-07 14:56:04.246 [restartedMain] INFO  o.s.boot.tomcat.TomcatWebServer - [traceId=] Tomcat started on port 8080 (http) with context path '/'
+2026-12-07 14:56:04.248 [restartedMain] INFO  o.e.s.l.ApplicationStartupListener - [traceId=] đã kết nối, đang lắng nghe ở port: 8080
+2026-12-07 14:56:04.251 [restartedMain] INFO  o.e.s.SalesProjectApplication - [traceId=] Started SalesProjectApplication in 1.598 seconds (process running for 3035.112)
+2026-12-07 14:56:04.254 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - [traceId=] Condition evaluation unchanged
+2026-12-07 14:56:06.424 [main] INFO  o.e.s.BackProcessControllerTest - [traceId=] Starting BackProcessControllerTest using Java 21.0.2 with PID 1736 (started by minhh in C:\Ttap\Sales_spring\Sales_project)
+2026-12-07 14:56:06.427 [main] INFO  o.e.s.BackProcessControllerTest - [traceId=] No active profile set, falling back to 1 default profile: "default"
+2026-12-07 14:56:07.753 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - [traceId=] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07 14:56:07.796 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - [traceId=] Finished Spring Data repository scanning in 28 ms. Found 0 JPA repository interfaces.
+2026-12-07 14:56:08.728 [main] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Starting...
+2026-12-07 14:56:09.253 [main] INFO  com.zaxxer.hikari.pool.HikariPool - [traceId=] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1f71e024
+2026-12-07 14:56:09.256 [main] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Start completed.
+2026-12-07 14:56:09.500 [main] INFO  org.hibernate.orm.jpa - [traceId=] HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-07 14:56:09.714 [main] INFO  org.hibernate.orm.core - [traceId=] HHH000001: Hibernate ORM core version 7.4.13.Final
+2026-12-07 14:56:10.893 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - [traceId=] No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07 14:56:11.126 [main] INFO  o.hibernate.orm.connections.pooling - [traceId=] HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/Sales?currentSchema=sales]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.7
+	Default catalog/schema: Sales/sales
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-07 14:56:12.211 [main] INFO  org.hibernate.orm.core - [traceId=] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07 14:56:12.237 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - [traceId=] Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 14:56:13.054 [main] WARN  o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - [traceId=] spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-07 14:56:13.292 [main] INFO  o.s.b.w.a.WelcomePageHandlerMapping - [traceId=] Adding welcome page: class path resource [static/index.html]
+2026-12-07 14:56:15.002 [main] INFO  o.e.s.BackProcessControllerTest - [traceId=] Started BackProcessControllerTest in 9.258 seconds (process running for 11.252)
+2026-12-07 14:56:16.021 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 14:56:16.022 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 14:56:16.025 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 1 ms
+2026-12-07 14:56:16.317 [main] INFO  o.e.s.d.c.BackProcessController - [traceId=f0a13d42-232e-4651-824f-f434485ab34e] Request: cmd=null, actorId=1
+2026-12-07 14:56:16.318 [main] INFO  o.e.s.d.c.BackProcessController - [traceId=f0a13d42-232e-4651-824f-f434485ab34e] Response: cmd=null, txId=f0a13d42-232e-4651-824f-f434485ab34e, iRc=-1
+2026-12-07 14:56:16.462 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 14:56:16.462 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 14:56:16.464 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 1 ms
+2026-12-07 14:56:16.481 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 14:56:16.482 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 14:56:16.486 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 3 ms
+2026-12-07 14:56:16.493 [main] INFO  o.e.s.d.c.BackProcessController - [traceId=552ca8e3-80c2-430a-bf14-aa4a19eea5a7] Request: cmd=non_existing_cmd, actorId=1
+2026-12-07 14:56:16.558 [main] WARN  o.e.s.d.service.BackProcessService - [traceId=552ca8e3-80c2-430a-bf14-aa4a19eea5a7] [552ca8e3-80c2-430a-bf14-aa4a19eea5a7] Command 'non_existing_cmd' failed with SQL error [P1001]: ERROR: Unknown Sales Management command
+  Where: PL/pgSQL function sales_process_command(text,jsonb,bigint,refcursor) line 389 at RAISE
+2026-12-07 14:56:16.558 [main] INFO  o.e.s.d.c.BackProcessController - [traceId=552ca8e3-80c2-430a-bf14-aa4a19eea5a7] Response: cmd=non_existing_cmd, txId=552ca8e3-80c2-430a-bf14-aa4a19eea5a7, iRc=-1
+2026-12-07 14:56:16.570 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 14:56:16.572 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 14:56:16.575 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 3 ms
+2026-12-07 14:56:16.586 [main] INFO  o.e.s.d.c.BackProcessController - [traceId=00af1a83-8845-4ac4-9ded-42a5f82cd274] Request: cmd=product_price__propose, actorId=1
+2026-12-07 14:56:16.646 [main] INFO  o.e.s.d.service.BackProcessService - [traceId=00af1a83-8845-4ac4-9ded-42a5f82cd274] [00af1a83-8845-4ac4-9ded-42a5f82cd274] Command 'product_price__propose' executed successfully. Rows returned: 1
+2026-12-07 14:56:16.647 [main] INFO  o.e.s.d.c.BackProcessController - [traceId=00af1a83-8845-4ac4-9ded-42a5f82cd274] Response: cmd=product_price__propose, txId=00af1a83-8845-4ac4-9ded-42a5f82cd274, iRc=1
+2026-12-07 14:56:16.682 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - [traceId=] Could not detect default configuration classes for test class [org.example.sales_project.BackProcessProcedureTest]: BackProcessProcedureTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07 14:56:16.691 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - [traceId=] Found @SpringBootConfiguration org.example.sales_project.SalesProjectApplication for test class org.example.sales_project.BackProcessProcedureTest
+2026-12-07 14:56:16.694 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - [traceId=] Could not detect default configuration classes for test class [org.example.sales_project.BackProcessProcedureTest]: BackProcessProcedureTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07 14:56:16.697 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - [traceId=] Found @SpringBootConfiguration org.example.sales_project.SalesProjectApplication for test class org.example.sales_project.BackProcessProcedureTest
+2026-12-07 14:56:16.742 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - [traceId=] Could not detect default configuration classes for test class [org.example.sales_project.SalesProjectApplicationTests]: SalesProjectApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07 14:56:16.745 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - [traceId=] Found @SpringBootConfiguration org.example.sales_project.SalesProjectApplication for test class org.example.sales_project.SalesProjectApplicationTests
+2026-12-07 14:56:16.747 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - [traceId=] Could not detect default configuration classes for test class [org.example.sales_project.SalesProjectApplicationTests]: SalesProjectApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07 14:56:16.749 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - [traceId=] Found @SpringBootConfiguration org.example.sales_project.SalesProjectApplication for test class org.example.sales_project.SalesProjectApplicationTests
+2026-12-07 14:56:16.771 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - [traceId=] Could not detect default configuration classes for test class [org.example.sales_project.StoreApiControllerTest]: StoreApiControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07 14:56:16.775 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - [traceId=] Found @SpringBootConfiguration org.example.sales_project.SalesProjectApplication for test class org.example.sales_project.StoreApiControllerTest
+2026-12-07 14:56:16.778 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - [traceId=] Could not detect default configuration classes for test class [org.example.sales_project.StoreApiControllerTest]: StoreApiControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07 14:56:16.787 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - [traceId=] Found @SpringBootConfiguration org.example.sales_project.SalesProjectApplication for test class org.example.sales_project.StoreApiControllerTest
+2026-12-07 14:56:16.800 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 14:56:16.801 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 14:56:16.814 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 13 ms
+2026-12-07 14:56:16.934 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 14:56:16.934 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 14:56:16.938 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 3 ms
+2026-12-07 14:56:16.970 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 14:56:16.970 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 14:56:16.972 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 2 ms
+2026-12-07 14:56:17.186 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - [traceId=] Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 14:56:17.190 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Shutdown initiated...
+2026-12-07 14:56:17.196 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Shutdown completed.
+2026-12-07 14:56:57.383 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat-1].[localhost].[/] - [traceId=] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-07 14:56:57.385 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - [traceId=] Initializing Servlet 'dispatcherServlet'
+2026-12-07 14:56:57.388 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - [traceId=] Completed initialization in 3 ms
+2026-12-07 14:58:35.770 [main] INFO  o.e.s.BackProcessControllerTest - [traceId=] Starting BackProcessControllerTest using Java 21.0.2 with PID 13016 (started by minhh in C:\Ttap\Sales_spring\Sales_project)
+2026-12-07 14:58:35.773 [main] INFO  o.e.s.BackProcessControllerTest - [traceId=] No active profile set, falling back to 1 default profile: "default"
+2026-12-07 14:58:37.114 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - [traceId=] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07 14:58:37.163 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - [traceId=] Finished Spring Data repository scanning in 29 ms. Found 0 JPA repository interfaces.
+2026-12-07 14:58:38.126 [main] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Starting...
+2026-12-07 14:58:38.517 [main] INFO  com.zaxxer.hikari.pool.HikariPool - [traceId=] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1f71e024
+2026-12-07 14:58:38.520 [main] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Start completed.
+2026-12-07 14:58:38.775 [main] INFO  org.hibernate.orm.jpa - [traceId=] HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-07 14:58:38.998 [main] INFO  org.hibernate.orm.core - [traceId=] HHH000001: Hibernate ORM core version 7.4.13.Final
+2026-12-07 14:58:40.087 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - [traceId=] No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07 14:58:40.261 [main] INFO  o.hibernate.orm.connections.pooling - [traceId=] HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/Sales?currentSchema=sales]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.7
+	Default catalog/schema: Sales/sales
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-07 14:58:41.108 [main] INFO  org.hibernate.orm.core - [traceId=] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07 14:58:41.119 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - [traceId=] Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 14:58:41.662 [main] WARN  o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - [traceId=] spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-07 14:58:41.887 [main] INFO  o.s.b.w.a.WelcomePageHandlerMapping - [traceId=] Adding welcome page: class path resource [static/index.html]
+2026-12-07 14:58:43.346 [main] INFO  o.e.s.BackProcessControllerTest - [traceId=] Started BackProcessControllerTest in 8.299 seconds (process running for 10.358)
+2026-12-07 14:58:44.177 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 14:58:44.177 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 14:58:44.181 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 2 ms
+2026-12-07 14:58:44.455 [main] INFO  o.e.s.d.c.BackProcessController - [traceId=7ea0c97c-f0ac-4c36-8fc6-9537046a62f7] Request: cmd=null, actorId=1
+2026-12-07 14:58:44.456 [main] INFO  o.e.s.d.c.BackProcessController - [traceId=7ea0c97c-f0ac-4c36-8fc6-9537046a62f7] Response: cmd=null, txId=7ea0c97c-f0ac-4c36-8fc6-9537046a62f7, iRc=-1
+2026-12-07 14:58:44.617 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 14:58:44.618 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 14:58:44.619 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 1 ms
+2026-12-07 14:58:44.634 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 14:58:44.634 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 14:58:44.636 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 1 ms
+2026-12-07 14:58:44.640 [main] INFO  o.e.s.d.c.BackProcessController - [traceId=eac8dcc0-5b1a-425e-8d6c-43756b16a522] Request: cmd=non_existing_cmd, actorId=1
+2026-12-07 14:58:44.685 [main] WARN  o.e.s.d.service.BackProcessService - [traceId=eac8dcc0-5b1a-425e-8d6c-43756b16a522] [eac8dcc0-5b1a-425e-8d6c-43756b16a522] Command 'non_existing_cmd' failed with SQL error [P1001]: ERROR: Unknown Sales Management command
+  Where: PL/pgSQL function sales_process_command(text,jsonb,bigint,refcursor) line 389 at RAISE
+2026-12-07 14:58:44.686 [main] INFO  o.e.s.d.c.BackProcessController - [traceId=eac8dcc0-5b1a-425e-8d6c-43756b16a522] Response: cmd=non_existing_cmd, txId=eac8dcc0-5b1a-425e-8d6c-43756b16a522, iRc=-1
+2026-12-07 14:58:44.701 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 14:58:44.702 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 14:58:44.704 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 2 ms
+2026-12-07 14:58:44.710 [main] INFO  o.e.s.d.c.BackProcessController - [traceId=3d3ffd21-44a5-4e0d-808b-ff654f91e767] Request: cmd=product_price__propose, actorId=1
+2026-12-07 14:58:44.740 [main] INFO  o.e.s.d.service.BackProcessService - [traceId=3d3ffd21-44a5-4e0d-808b-ff654f91e767] [3d3ffd21-44a5-4e0d-808b-ff654f91e767] Command 'product_price__propose' executed successfully. Rows returned: 1
+2026-12-07 14:58:44.740 [main] INFO  o.e.s.d.c.BackProcessController - [traceId=3d3ffd21-44a5-4e0d-808b-ff654f91e767] Response: cmd=product_price__propose, txId=3d3ffd21-44a5-4e0d-808b-ff654f91e767, iRc=1
+2026-12-07 14:58:44.769 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - [traceId=] Could not detect default configuration classes for test class [org.example.sales_project.BackProcessProcedureTest]: BackProcessProcedureTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07 14:58:44.771 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - [traceId=] Found @SpringBootConfiguration org.example.sales_project.SalesProjectApplication for test class org.example.sales_project.BackProcessProcedureTest
+2026-12-07 14:58:44.772 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - [traceId=] Could not detect default configuration classes for test class [org.example.sales_project.BackProcessProcedureTest]: BackProcessProcedureTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07 14:58:44.774 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - [traceId=] Found @SpringBootConfiguration org.example.sales_project.SalesProjectApplication for test class org.example.sales_project.BackProcessProcedureTest
+2026-12-07 14:58:44.812 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - [traceId=] Could not detect default configuration classes for test class [org.example.sales_project.SalesProjectApplicationTests]: SalesProjectApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07 14:58:44.815 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - [traceId=] Found @SpringBootConfiguration org.example.sales_project.SalesProjectApplication for test class org.example.sales_project.SalesProjectApplicationTests
+2026-12-07 14:58:44.818 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - [traceId=] Could not detect default configuration classes for test class [org.example.sales_project.SalesProjectApplicationTests]: SalesProjectApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07 14:58:44.820 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - [traceId=] Found @SpringBootConfiguration org.example.sales_project.SalesProjectApplication for test class org.example.sales_project.SalesProjectApplicationTests
+2026-12-07 14:58:44.840 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - [traceId=] Could not detect default configuration classes for test class [org.example.sales_project.StoreApiControllerTest]: StoreApiControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07 14:58:44.843 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - [traceId=] Found @SpringBootConfiguration org.example.sales_project.SalesProjectApplication for test class org.example.sales_project.StoreApiControllerTest
+2026-12-07 14:58:44.846 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - [traceId=] Could not detect default configuration classes for test class [org.example.sales_project.StoreApiControllerTest]: StoreApiControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07 14:58:44.848 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - [traceId=] Found @SpringBootConfiguration org.example.sales_project.SalesProjectApplication for test class org.example.sales_project.StoreApiControllerTest
+2026-12-07 14:58:44.856 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 14:58:44.857 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 14:58:44.859 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 2 ms
+2026-12-07 14:58:44.962 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 14:58:44.962 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 14:58:44.964 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 2 ms
+2026-12-07 14:58:45.002 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 14:58:45.002 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 14:58:45.004 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 2 ms
+2026-12-07 14:58:45.223 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - [traceId=] Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 14:58:45.228 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Shutdown initiated...
+2026-12-07 14:58:45.234 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Shutdown completed.
+2026-12-07 15:06:12.532 [SpringApplicationShutdownHook] INFO  o.s.boot.tomcat.GracefulShutdown - [traceId=] Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-07 15:06:12.544 [tomcat-shutdown] INFO  o.s.boot.tomcat.GracefulShutdown - [traceId=] Graceful shutdown complete
+2026-12-07 15:06:12.555 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - [traceId=] Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 15:06:12.560 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-4 - Shutdown initiated...
+2026-12-07 15:06:12.565 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-4 - Shutdown completed.
+2026-12-07 15:29:18.218 [main] INFO  o.e.s.BackProcessControllerTest - [traceId=] Starting BackProcessControllerTest using Java 21.0.2 with PID 14900 (started by minhh in C:\Ttap\Sales_spring\Sales_project)
+2026-12-07 15:29:18.221 [main] INFO  o.e.s.BackProcessControllerTest - [traceId=] No active profile set, falling back to 1 default profile: "default"
+2026-12-07 15:29:19.522 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - [traceId=] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07 15:29:19.560 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - [traceId=] Finished Spring Data repository scanning in 21 ms. Found 0 JPA repository interfaces.
+2026-12-07 15:29:20.403 [main] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Starting...
+2026-12-07 15:29:20.821 [main] INFO  com.zaxxer.hikari.pool.HikariPool - [traceId=] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6723cce7
+2026-12-07 15:29:20.823 [main] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Start completed.
+2026-12-07 15:29:21.074 [main] INFO  org.hibernate.orm.jpa - [traceId=] HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-07 15:29:21.291 [main] INFO  org.hibernate.orm.core - [traceId=] HHH000001: Hibernate ORM core version 7.4.13.Final
+2026-12-07 15:29:22.365 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - [traceId=] No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07 15:29:22.550 [main] INFO  o.hibernate.orm.connections.pooling - [traceId=] HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/Sales?currentSchema=sales]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.7
+	Default catalog/schema: Sales/sales
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-07 15:29:23.447 [main] INFO  org.hibernate.orm.core - [traceId=] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07 15:29:23.460 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - [traceId=] Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 15:29:24.045 [main] WARN  o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - [traceId=] spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-07 15:29:24.253 [main] INFO  o.s.b.w.a.WelcomePageHandlerMapping - [traceId=] Adding welcome page: class path resource [static/index.html]
+2026-12-07 15:29:25.790 [main] INFO  o.e.s.BackProcessControllerTest - [traceId=] Started BackProcessControllerTest in 8.272 seconds (process running for 10.404)
+2026-12-07 15:29:26.670 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 15:29:26.671 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 15:29:26.674 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 2 ms
+2026-12-07 15:29:26.929 [main] INFO  o.e.s.d.c.BackProcessController - [traceId=eaf09fa9-115c-42aa-9f9a-523ff30c31a0] Request: cmd=null, actorId=1
+2026-12-07 15:29:26.929 [main] INFO  o.e.s.d.c.BackProcessController - [traceId=eaf09fa9-115c-42aa-9f9a-523ff30c31a0] Response: cmd=null, txId=eaf09fa9-115c-42aa-9f9a-523ff30c31a0, iRc=-1
+2026-12-07 15:29:27.074 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 15:29:27.074 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 15:29:27.076 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 1 ms
+2026-12-07 15:29:27.091 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 15:29:27.092 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 15:29:27.094 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 2 ms
+2026-12-07 15:29:27.097 [main] INFO  o.e.s.d.c.BackProcessController - [traceId=ac7e51af-607f-4a0b-afdd-2b4595e470b0] Request: cmd=non_existing_cmd, actorId=1
+2026-12-07 15:29:27.135 [main] WARN  o.e.s.d.service.BackProcessService - [traceId=ac7e51af-607f-4a0b-afdd-2b4595e470b0] [ac7e51af-607f-4a0b-afdd-2b4595e470b0] Command 'non_existing_cmd' failed with SQL error [P1001]: ERROR: Unknown Sales Management command
+  Where: PL/pgSQL function sales_process_command(text,jsonb,bigint,refcursor) line 389 at RAISE
+2026-12-07 15:29:27.135 [main] INFO  o.e.s.d.c.BackProcessController - [traceId=ac7e51af-607f-4a0b-afdd-2b4595e470b0] Response: cmd=non_existing_cmd, txId=ac7e51af-607f-4a0b-afdd-2b4595e470b0, iRc=-1
+2026-12-07 15:29:27.145 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 15:29:27.145 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 15:29:27.146 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 1 ms
+2026-12-07 15:29:27.151 [main] INFO  o.e.s.d.c.BackProcessController - [traceId=6e7fb0be-8531-44c8-a9bf-f32d2ad93bb9] Request: cmd=product_price__propose, actorId=1
+2026-12-07 15:29:27.188 [main] INFO  o.e.s.d.service.BackProcessService - [traceId=6e7fb0be-8531-44c8-a9bf-f32d2ad93bb9] [6e7fb0be-8531-44c8-a9bf-f32d2ad93bb9] Command 'product_price__propose' executed successfully. Rows returned: 1
+2026-12-07 15:29:27.189 [main] INFO  o.e.s.d.c.BackProcessController - [traceId=6e7fb0be-8531-44c8-a9bf-f32d2ad93bb9] Response: cmd=product_price__propose, txId=6e7fb0be-8531-44c8-a9bf-f32d2ad93bb9, iRc=1
+2026-12-07 15:29:27.231 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - [traceId=] Could not detect default configuration classes for test class [org.example.sales_project.BackProcessProcedureTest]: BackProcessProcedureTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07 15:29:27.234 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - [traceId=] Found @SpringBootConfiguration org.example.sales_project.SalesProjectApplication for test class org.example.sales_project.BackProcessProcedureTest
+2026-12-07 15:29:27.236 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - [traceId=] Could not detect default configuration classes for test class [org.example.sales_project.BackProcessProcedureTest]: BackProcessProcedureTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07 15:29:27.237 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - [traceId=] Found @SpringBootConfiguration org.example.sales_project.SalesProjectApplication for test class org.example.sales_project.BackProcessProcedureTest
+2026-12-07 15:29:27.273 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - [traceId=] Could not detect default configuration classes for test class [org.example.sales_project.SalesProjectApplicationTests]: SalesProjectApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07 15:29:27.276 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - [traceId=] Found @SpringBootConfiguration org.example.sales_project.SalesProjectApplication for test class org.example.sales_project.SalesProjectApplicationTests
+2026-12-07 15:29:27.282 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - [traceId=] Could not detect default configuration classes for test class [org.example.sales_project.SalesProjectApplicationTests]: SalesProjectApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07 15:29:27.284 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - [traceId=] Found @SpringBootConfiguration org.example.sales_project.SalesProjectApplication for test class org.example.sales_project.SalesProjectApplicationTests
+2026-12-07 15:29:27.314 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - [traceId=] Could not detect default configuration classes for test class [org.example.sales_project.StoreApiControllerTest]: StoreApiControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07 15:29:27.316 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - [traceId=] Found @SpringBootConfiguration org.example.sales_project.SalesProjectApplication for test class org.example.sales_project.StoreApiControllerTest
+2026-12-07 15:29:27.319 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - [traceId=] Could not detect default configuration classes for test class [org.example.sales_project.StoreApiControllerTest]: StoreApiControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07 15:29:27.321 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - [traceId=] Found @SpringBootConfiguration org.example.sales_project.SalesProjectApplication for test class org.example.sales_project.StoreApiControllerTest
+2026-12-07 15:29:27.330 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 15:29:27.330 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 15:29:27.332 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 2 ms
+2026-12-07 15:29:27.443 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 15:29:27.443 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 15:29:27.446 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 3 ms
+2026-12-07 15:29:27.470 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - [traceId=] Initializing Spring TestDispatcherServlet ''
+2026-12-07 15:29:27.471 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Initializing Servlet ''
+2026-12-07 15:29:27.472 [main] INFO  o.s.t.w.s.TestDispatcherServlet - [traceId=] Completed initialization in 1 ms
+2026-12-07 15:29:27.671 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - [traceId=] Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 15:29:27.675 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Shutdown initiated...
+2026-12-07 15:29:27.681 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Shutdown completed.
+2026-12-07 15:43:10.158 [restartedMain] INFO  o.e.s.SalesProjectApplication - [traceId=] Starting SalesProjectApplication using Java 21.0.2 with PID 3264 (C:\Ttap\Sales_spring\Sales_project\target\classes started by minhh in C:\Ttap\Sales_spring\Sales_project)
+2026-12-07 15:43:10.162 [restartedMain] INFO  o.e.s.SalesProjectApplication - [traceId=] No active profile set, falling back to 1 default profile: "default"
+2026-12-07 15:43:10.226 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - [traceId=] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-07 15:43:10.227 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - [traceId=] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-07 15:43:11.197 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - [traceId=] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07 15:43:11.220 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - [traceId=] Finished Spring Data repository scanning in 14 ms. Found 0 JPA repository interfaces.
+2026-12-07 15:43:11.935 [restartedMain] INFO  o.s.boot.tomcat.TomcatWebServer - [traceId=] Tomcat initialized with port 8080 (http)
+2026-12-07 15:43:11.957 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - [traceId=] Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-07 15:43:11.959 [restartedMain] INFO  o.a.catalina.core.StandardService - [traceId=] Starting service [Tomcat]
+2026-12-07 15:43:11.960 [restartedMain] INFO  o.a.catalina.core.StandardEngine - [traceId=] Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-07 15:43:12.029 [restartedMain] INFO  o.s.b.w.c.s.WebApplicationContextInitializer - [traceId=] Root WebApplicationContext: initialization completed in 1801 ms
+2026-12-07 15:43:12.181 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Starting...
+2026-12-07 15:43:12.384 [restartedMain] INFO  com.zaxxer.hikari.pool.HikariPool - [traceId=] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7b17b850
+2026-12-07 15:43:12.386 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Start completed.
+2026-12-07 15:43:12.498 [restartedMain] INFO  org.hibernate.orm.jpa - [traceId=] HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-07 15:43:12.568 [restartedMain] INFO  org.hibernate.orm.core - [traceId=] HHH000001: Hibernate ORM core version 7.4.13.Final
+2026-12-07 15:43:13.128 [restartedMain] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - [traceId=] No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07 15:43:13.237 [restartedMain] INFO  o.hibernate.orm.connections.pooling - [traceId=] HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/Sales?currentSchema=sales]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.7
+	Default catalog/schema: Sales/sales
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-07 15:43:13.816 [restartedMain] INFO  org.hibernate.orm.core - [traceId=] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07 15:43:13.831 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - [traceId=] Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 15:43:14.144 [restartedMain] WARN  o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - [traceId=] spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-07 15:43:14.250 [restartedMain] INFO  o.s.b.w.a.WelcomePageHandlerMapping - [traceId=] Adding welcome page: class path resource [static/index.html]
+2026-12-07 15:43:15.237 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - [traceId=] Starting ProtocolHandler ["http-nio-8080"]
+2026-12-07 15:43:15.257 [restartedMain] INFO  o.s.boot.tomcat.TomcatWebServer - [traceId=] Tomcat started on port 8080 (http) with context path '/'
+2026-12-07 15:43:15.259 [restartedMain] INFO  o.e.s.l.ApplicationStartupListener - [traceId=] đã kết nối, đang lắng nghe ở port: 8080
+2026-12-07 15:43:15.265 [restartedMain] INFO  o.e.s.SalesProjectApplication - [traceId=] Started SalesProjectApplication in 5.832 seconds (process running for 7.004)
+2026-12-07 15:43:30.035 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - [traceId=] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-07 15:43:30.037 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - [traceId=] Initializing Servlet 'dispatcherServlet'
+2026-12-07 15:43:30.038 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - [traceId=] Completed initialization in 1 ms
+2026-12-07 15:43:34.425 [http-nio-8080-exec-2] WARN  o.s.w.s.m.a.ResponseStatusExceptionResolver - [traceId=] Resolved [org.springframework.web.server.ResponseStatusException: 401 UNAUTHORIZED "Vui lòng đăng nhập để tiếp tục."]
+2026-12-07 15:48:52.007 [http-nio-8080-exec-3] WARN  o.s.w.s.m.a.ResponseStatusExceptionResolver - [traceId=] Resolved [org.springframework.web.server.ResponseStatusException: 401 UNAUTHORIZED "Vui lòng đăng nhập để tiếp tục."]
+2026-12-07 15:49:39.722 [http-nio-8080-exec-10] WARN  o.s.w.s.m.a.ResponseStatusExceptionResolver - [traceId=] Resolved [org.springframework.web.server.ResponseStatusException: 401 UNAUTHORIZED "Vui lòng đăng nhập để tiếp tục."]
+2026-12-07 15:51:54.383 [http-nio-8080-exec-10] WARN  o.e.s.d.service.BackProcessService - [traceId=] [2e6579a7-f564-42f3-8369-9242c96f2ce5] Command 'payment__record' failed with SQL error [P1004]: ERROR: Online order payment window has expired
+  Where: PL/pgSQL function payments_record(bigint,text,bigint,text,text,bigint) line 42 at RAISE
+2026-12-07 15:51:54.383 [http-nio-8080-exec-10] WARN  o.s.w.s.m.a.ResponseStatusExceptionResolver - [traceId=] Resolved [org.springframework.web.server.ResponseStatusException: 409 CONFLICT "Online order payment window has expired"]
+2026-12-07 15:52:06.284 [http-nio-8080-exec-1] WARN  o.e.s.d.service.BackProcessService - [traceId=] [a02ffff9-2078-4165-bade-444ef319869a] Command 'payment__record' failed with SQL error [P1004]: ERROR: Online order payment window has expired
+  Where: PL/pgSQL function payments_record(bigint,text,bigint,text,text,bigint) line 42 at RAISE
+2026-12-07 15:52:06.288 [http-nio-8080-exec-1] WARN  o.s.w.s.m.a.ResponseStatusExceptionResolver - [traceId=] Resolved [org.springframework.web.server.ResponseStatusException: 409 CONFLICT "Online order payment window has expired"]
+2026-12-07 15:52:09.535 [http-nio-8080-exec-3] WARN  o.e.s.d.service.BackProcessService - [traceId=] [05b43847-c6df-4028-a8d3-9ac73ff2ab10] Command 'payment__record' failed with SQL error [P1004]: ERROR: Online order payment window has expired
+  Where: PL/pgSQL function payments_record(bigint,text,bigint,text,text,bigint) line 42 at RAISE
+2026-12-07 15:52:09.535 [http-nio-8080-exec-3] WARN  o.s.w.s.m.a.ResponseStatusExceptionResolver - [traceId=] Resolved [org.springframework.web.server.ResponseStatusException: 409 CONFLICT "Online order payment window has expired"]
+2026-12-07 15:52:21.849 [http-nio-8080-exec-9] WARN  o.e.s.d.service.BackProcessService - [traceId=] [8eee716e-d45b-4956-8256-271af1598230] Command 'payment__record' failed with SQL error [P1004]: ERROR: Online order payment window has expired
+  Where: PL/pgSQL function payments_record(bigint,text,bigint,text,text,bigint) line 42 at RAISE
+2026-12-07 15:52:21.855 [http-nio-8080-exec-9] WARN  o.s.w.s.m.a.ResponseStatusExceptionResolver - [traceId=] Resolved [org.springframework.web.server.ResponseStatusException: 409 CONFLICT "Online order payment window has expired"]
+2026-12-07 16:00:01.482 [SpringApplicationShutdownHook] INFO  o.s.boot.tomcat.GracefulShutdown - [traceId=] Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-07 16:00:01.497 [tomcat-shutdown] INFO  o.s.boot.tomcat.GracefulShutdown - [traceId=] Graceful shutdown complete
+2026-12-07 16:00:01.516 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - [traceId=] Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 16:00:01.531 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Shutdown initiated...
+2026-12-07 16:00:01.541 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - [traceId=] HikariPool-1 - Shutdown completed.
